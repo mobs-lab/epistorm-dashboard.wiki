@@ -1,9 +1,20 @@
 # epistorm-dashboard
 
-## Requirements:
+## Project Overview
 
-- Node.js (npm)
-- Git
+Web-based Data Visualization platform built on:
+
+- [Next.js](https://nextjs.org/) for framework, routing and CSR (Client-Side Rendering)
+- [D3.js](d3js.org) for visualization
+- [Tailwind](https://tailwindcss.com/) and [material-tailwind](https://material-tailwind.com) for Styling
+- [TypeScript](https://typescriptlang.org) for type-checking, Union type, Unknwon type, etc. Also better for debugging.
+
+## Getting Started:
+
+### Requirements:
+
+- [Node.js (npm) version 21+](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
 ## How to spin up the site locally:
 
@@ -25,6 +36,8 @@ _Note_: The `--recurse-submodules` flag is used to clone the submodule, which is
 
 ```npm run dev```
 
-5. Or, Start the server, in production mode, after building the project:
+Then go to [http://localhost:3000](http://localhost:3000) in your browser.
+
+_5. Or, Start the server, in production mode, after building the project:_
 
 ```npm run build && npm run start```

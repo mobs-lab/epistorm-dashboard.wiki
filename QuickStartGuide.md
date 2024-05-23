@@ -24,21 +24,134 @@ _This is generated using `tree -L 1 --dirsfirst --sort=name` command in the root
 
 From Top to Bottom:
 
-#### FluSight-forecast-hub
+- #### FluSight-forecast-hub
 
-`FluSight-forecast-hub`: Git Submodule for CDC's FluSight Forecast Hub, where surveillance data and prediction data are
-stored. GitHub Actions are used to retrieve raw data from this submodule, then transform them, then put into `public`
-folder.
+```text
+.
+├── auxiliary-data
+├── hub-config
+├── model-metadata
+├── model-output
+├── target-data
+├── LICENSE
+└── README.md
+```
 
-#### node_modules
+`FluSight-forecast-hub`: [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) for CDC's FluSight
+Forecast Hub, where surveillance data and prediction data are
+stored.
+
+`model-output` contains the csv files of multiple prediction models' forecasts.
+
+`target-data` contains the csv files of ground truth values, or surveillance data.
+
+`auxiliary-data` is used for US state-number mapping and other auxiliary information.
+
+When developing locally, follow this workflow to make sure that submodule is up-to-date:
+
+```bash
+cd epistorm-dashboard
+git checkout main && git pull # Make sure you are in the main branch
+git submodule update && git submodule update --remote # Update submodule tracking
+git submodule foreach git pull origin main # Pull latest changes for submodule
+
+# After some changes...
+git add .
+git commit -m "message"
+git push
+```
+
+GitHub Actions are used to retrieve raw data from this submodule, then transform them, then put into `public`
+folder. See [Data Pipeline](/) for more information.
+
+- #### node_modules
 
 `node_modules`: Stores actual Node.js dependencies.
 
-#### public
+- #### public
 
-#### src
+```text
+.
+├── data
+│   ├── ground-truth
+│   │   └── target-hospital-admissions.csv
+│   ├── processed
+│   │   ├── CEPH-Rtrend_fluH
+│   │   ├── MIGHTE-Nsemble
+│   │   ├── MOBS-GLEAM_FLUH
+│   │   └── NU_UCSD-GLEAM_AI_FLUH
+│   ├── unprocessed
+│   │   ├── CEPH-Rtrend_fluH
+│   │   ├── MIGHTE-Nsemble
+│   │   ├── MOBS-GLEAM_FLUH
+│   │   └── NU_UCSD-GLEAM_AI_FLUH
+│   └── locations.csv
+├── Routes.png
+├── about.md
+├── gz_2010_us_040_00_20m.json
+├── gz_2010_us_040_00_5m.json
+└── placeholder_logo.png
+```
 
-#### Project Configuration Files
+`public` folder stores all static assets that the website needs.
+
+`data/ground-truth`: `target-hospital-admissions.csv` contains ground truth data (surveillance data) that shows actual
+infection cases for given pathogen in given dates.
+
+`data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, with
+unneeded information filtered out by [`transform_data.py`](#quick-start-guide/#)
+
+`data/unprocessed`: Stores multiple model's forecasts in CSV format, before transformation and handling.
+
+`locations.csv`: The file with the mapping and listing of all US state code, abbreviation and full name.
+
+Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces
+located at [`/src/app/Interfaces/forecast-interfaces.tsx`]().
+
+- #### src
+
+```text
+.
+└── app
+    ├── CSS
+    │   ├── globals.css
+    │   └── material-tailwind-wrapper.tsx
+    ├── Components
+    │   ├── dashboard
+    │   ├── Footer.tsx
+    │   ├── Header.tsx
+    │   ├── HomePageWelcome.tsx
+    │   └── InfoPage.tsx
+    ├── Interfaces
+    │   └── forecast-interfaces.tsx
+    ├── background
+    │   ├── layout.tsx
+    │   └── page.tsx
+    ├── contact
+    │   ├── layout.tsx
+    │   └── page.tsx
+    ├── evaluations
+    │   ├── layout.tsx
+    │   └── page.tsx
+    ├── forecasts
+    │   ├── layout.tsx
+    │   └── page.tsx
+    ├── store
+    │   ├── filterSlice.ts
+    │   ├── groundTruthSlice.ts
+    │   ├── hooks.ts
+    │   ├── index.ts
+    │   ├── locationSlice.ts
+    │   └── predictionsSlice.ts
+    ├── layout.tsx
+    ├── loading.tsx
+    ├── not-found.tsx
+    └── page.tsx
+```
+
+Note: The project is using Next.js's new App Router instead of their previous 
+
+- #### Project Configuration Files
 
 `next-env.d.ts`: TypeScript declaration file for Next.js.
 

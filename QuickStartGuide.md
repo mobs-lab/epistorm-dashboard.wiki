@@ -108,6 +108,8 @@ unneeded information filtered out by [`transform_data.py`](#quick-start-guide/#)
 Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces
 located at [`/src/app/Interfaces/forecast-interfaces.tsx`]().
 
+[//]: # (TODO: Finish this part up)
+
 - #### src
 
 ```text
@@ -169,3 +171,5 @@ here.\
 
 `transform_data.py`: Python script to transform raw data from FluSight Forecast Hub into a format that can be used by
 project's data visualization component [(`ForecastChart.tsx`)]() after being parsed by [`src/app/forecasts/page.tsx`]()
+
+`tsconfig.`

@@ -110,7 +110,7 @@ located at [`/src/app/Interfaces/forecast-interfaces.tsx`]().
 
 [//]: # (TODO: Finish this part up)
 
-- #### src
+- #### src/app
 
 ```text
 .
@@ -151,7 +151,31 @@ located at [`/src/app/Interfaces/forecast-interfaces.tsx`]().
     └── page.tsx
 ```
 
-Note: The project is using Next.js's new App Router instead of their previous 
+_Note: The project is using Next.js's new App Router instead of their previous page router.
+See [Next.js App Router Documentation](https://nextjs.org/docs/app) for more information._
+
+In `/src/app` folder are all the components, the layouts (see Next.js Layout), the custom styling, the custom
+interfaces, Redux Store and the pages.
+
+[`/Component`](./main-components/components-overview.md) stores all the React components. All components
+use `use client` in this project since data are attached to bundled website during build.
+
+`/Interfaces` stores all the custom interfaces used in the project. These interfaces are used to type-check the data
+that are being passed around the components.
+
+`/background`, `/contact`, `/evaluations`, `/forecasts` are the folders that contain the layout and page components for
+each page of the website.
+
+`/store` contains the Redux store, which is used to manage the state of the application. The store is divided into
+slices, each slice is responsible for managing a specific part of the state.
+
+`/layout.tsx` is the layout component that wraps around all the pages. It contains the header and footer components.
+
+`/loading.tsx` is the loading component that is displayed when the website is loading.
+
+`/not-found.tsx` is the 404 page that is displayed when the user navigates to a page that does not exist.
+
+`/page.tsx` is the main page component that is used to render the pages.
 
 - #### Project Configuration Files
 
@@ -167,7 +191,7 @@ or test the project.
 `tailwind.config.js`: Tailwind CSS configuration file. Configured according
 to [Tailwind CSS with Next.js](https://tailwindcss.com/docs/guides/nextjs). In here, we are declaring what file to scan
 for Tailwind CSS classes, using regex. Theme, extension, and other plugins or other configurations should be declared
-here.\
+here.
 
 `transform_data.py`: Python script to transform raw data from FluSight Forecast Hub into a format that can be used by
 project's data visualization component [(`ForecastChart.tsx`)]() after being parsed by [`src/app/forecasts/page.tsx`]()

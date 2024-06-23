@@ -7,7 +7,7 @@
 
 * [Data Pipeline](DataPipeline)
 * [Data Transformation Script](transform-data-script)
-* [Custom Data Interface for Frontend](CustomDataInterface)
+* [Custom data interface for wrapping processed csv into React Components](CustomDataInterface)
 
 **Site Pages**
 
@@ -16,3 +16,24 @@
 * [Background Page](BackgroundPage)
 * [Forecasts Page](ForecastsPage)
 * [Evaluations Page](EvaluationsPage)
+
+**Static Components**
+
+* [Header](Header)
+* [Footer](Footer)
+* [HomePageWelcome](HomePageWelcome)
+* [InfoPage](InfoPage)
+
+**Main Components**
+
+* [Dashboard/ForecastChart](ForecastChart)
+* [Dashboard/Evaluations](Evaluations)
+* [Dashboard/RiskLevelGauge](RiskLevelGauge)
+* [Dashboard/SingleStateMap](SingleStateMap)
+* [Dashboard/StateMap](StateMap)
+* [Dashboard/FiltersPanel](FiltersPane)
+
+**Styling**
+
+* [Tailwind CSS Usage](TailwindCSSUsage)
+* [Styling Guide]](StylingGuide)

@@ -8,6 +8,8 @@ Web-based Data Visualization platform built on:
 - [D3.js](d3js.org) for visualization
 - [Tailwind](https://tailwindcss.com/) and [material-tailwind](https://material-tailwind.com) for Styling
 - [TypeScript](https://typescriptlang.org) for type-checking, Union type, Unknwon type, etc. Also better for debugging.
+- [Redux Toolkit](https://redux-toolkit.js.org/) for state management
+- [GitHub Actions](https://github.com/features/actions) for CI/CD and data pipeline
 
 ## Getting Started:
 

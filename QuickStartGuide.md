@@ -157,7 +157,7 @@ See [Next.js App Router Documentation](https://nextjs.org/docs/app) for more inf
 In `/src/app` folder are all the components, the layouts (see Next.js Layout), the custom styling, the custom
 interfaces, Redux Store and the pages.
 
-[`/Component`](./main-components/components-overview.md) stores all the React components. All components
+`/Component` stores all the React components, including both static and dynamic components. All components
 use `use client` in this project since data are attached to bundled website during build.
 
 `/Interfaces` stores all the custom interfaces used in the project. These interfaces are used to type-check the data

@@ -6,7 +6,7 @@
 **Data Pipeline**
 
 * [Data Pipeline](DataPipeline)
-* [Data Transformation Script](transform-data-script)
+* [Data Transformation Script](TransformDataScript)
 * [Custom data interface for wrapping processed csv into React Components](CustomDataInterface)
 
 **Site Pages**
@@ -36,4 +36,4 @@
 **Styling**
 
 * [Tailwind CSS Usage](TailwindCSSUsage)
-* [Styling Guide]](StylingGuide)
+* [Styling Guide](StylingGuide)

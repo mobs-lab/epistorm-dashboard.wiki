@@ -1,18 +1,18 @@
 **Main Pages**
 
-* [Home](./Home.md)
-* [Quick Start Guide](./QuickStartGuide.md)
+* [Home](Home)
+* [Quick Start Guide](QuickStartGuide)
 
 **Data Pipeline**
 
-* [Data Pipeline](./DataPipeline/DataPipeline.md)
-* [Data Transformation Script](./DataPipeline/transform-data-script.md)
-* [Custom Data Interface for Frontend](./DataPipeline/CustomDataInterface.md)
+* [Data Pipeline](DataPipeline)
+* [Data Transformation Script](transform-data-script)
+* [Custom Data Interface for Frontend](CustomDataInterface)
 
 **Site Pages**
 
-* [Landing Page/Home](./Pages/LandingPage.md)
-* [Contact Page](./Pages/ContactPage.md)
-* [Background Page](./Pages/BackgroundPage.md)
-* [Forecasts Page](./Pages/ForecastsPage.md)
-* [Evaluations Page](./Pages/EvaluationsPage.md)
+* [Landing Page/Home](LandingPage)
+* [Contact Page](ContactPage)
+* [Background Page](BackgroundPage)
+* [Forecasts Page](ForecastsPage)
+* [Evaluations Page](EvaluationsPage)

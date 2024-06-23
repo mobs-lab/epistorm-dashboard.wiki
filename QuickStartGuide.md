@@ -62,7 +62,7 @@ git push
 ```
 
 GitHub Actions are used to retrieve raw data from this submodule, then transform them, then put into `public`
-folder. See [Data Pipeline](./DataPipeline.md) for more information.
+folder. See [Data Pipeline](DataPipeline/DataPipeline.mdPipeline.md) for more information.
 
 - #### node_modules
 

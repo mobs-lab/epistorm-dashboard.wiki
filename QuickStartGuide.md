@@ -99,14 +99,14 @@ folder. See [[DataPipeline]] for more information.
 infection cases for given pathogen in given dates.
 
 `data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, with
-unneeded information filtered out by [`transform_data.py`](TransformDataScript)
+unneeded information filtered out by [[transform_data.py|TransformDataScript]].
 
 `data/unprocessed`: Stores multiple model's forecasts in CSV format, before transformation and handling.
 
 `locations.csv`: The file with the mapping and listing of all US state code, abbreviation and full name.
 
 Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces
-located at [`/src/app/Interfaces/forecast-interfaces.tsx`](CustomDataInterface).
+located at [[`/src/app/Interfaces/forecast-interfaces.tsx`|CustomDataInterface]].
 
 - #### src/app
 

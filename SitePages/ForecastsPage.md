@@ -1,4 +1,3 @@
-# Forecasts Page
 
 ### The Forecasts Page has these main responsibilities:
 

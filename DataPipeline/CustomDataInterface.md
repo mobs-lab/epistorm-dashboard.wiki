@@ -1,5 +1,3 @@
-# Custom Data Interface
-
 ## Note
 
 - Custom data interfaces are used to better handle the importing and processing of the surveillance (ground truth data).

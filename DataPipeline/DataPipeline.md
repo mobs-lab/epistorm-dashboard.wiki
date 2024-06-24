@@ -1,5 +1,3 @@
-# Data Pipeline
-
 **_Update 2024-06-14: No longer need transform_archive.py, as historical data will be shifted to correct Saturdays as
 surveillance dates._**
 

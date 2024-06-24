@@ -16,6 +16,18 @@
 - RiskLevelGauge: WIP, will show the predicted trend of the epidemic risk level of selected state. See
   [RiskLevelGauge](#RiskLevelGauge) for detail.
 
-### 3. Import processed forecast data, the surveillance data (ground truth data), and location data; then perform a pre-processing procedure to prepare data specifically for the `ForecastChart` component.
+### 3. Import processed forecast data, the surveillance data (ground truth data), and location data; then perform a pre-processing procedure to prepare data specifically for the `ForecastChart` component, transforming them into custom data interfaces. See [Custom Data Interface](CustomDataInterface) for more detail.
 
 ### 4. Reference, manages, and dispatches the update of global state of the application, to Redux store.
+
+---
+
+## Other Note
+
+- This page uses promises to handle the asynchronous data fetching and processing. The `useEffect` hook is used to
+  trigger
+  the fetching and preparation of data, as well as dispatching to Redux.
+
+- **In this page you can find the implementation of `addBackEmptyDatesWithPrediction()` method which is crucial to
+  handle
+  current data where a Saturday may have no ground truth data, yet has prediction data falling on it.**

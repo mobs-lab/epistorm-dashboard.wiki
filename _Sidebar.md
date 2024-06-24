@@ -5,7 +5,7 @@
 
 **Data Pipeline**
 
-* [Data Pipeline](DataPipeline)
+* [Data Pipeline](Data-Pipeline)
 * [Data Transformation Script](TransformDataScript)
 * [Custom data interface for wrapping processed csv into React Components](CustomDataInterface)
 

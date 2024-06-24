@@ -62,7 +62,7 @@ git push
 ```
 
 GitHub Actions are used to retrieve raw data from this submodule, then transform them, then put into `public`
-folder. See [Data Pipeline](DataPipeline/DataPipeline.mdPipeline.md) for more information.
+folder. See [Data Pipeline](DataPipeline) for more information.
 
 - #### node_modules
 
@@ -99,16 +99,14 @@ folder. See [Data Pipeline](DataPipeline/DataPipeline.mdPipeline.md) for more in
 infection cases for given pathogen in given dates.
 
 `data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, with
-unneeded information filtered out by [`transform_data.py`](#quick-start-guide/#)
+unneeded information filtered out by [`transform_data.py`](TransformDataScript)
 
 `data/unprocessed`: Stores multiple model's forecasts in CSV format, before transformation and handling.
 
 `locations.csv`: The file with the mapping and listing of all US state code, abbreviation and full name.
 
 Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces
-located at [`/src/app/Interfaces/forecast-interfaces.tsx`]().
-
-[//]: # (TODO: Finish this part up)
+located at [`/src/app/Interfaces/forecast-interfaces.tsx`](CustomDataInterface).
 
 - #### src/app
 
@@ -194,6 +192,7 @@ for Tailwind CSS classes, using regex. Theme, extension, and other plugins or ot
 here.
 
 `transform_data.py`: Python script to transform raw data from FluSight Forecast Hub into a format that can be used by
-project's data visualization component [(`ForecastChart.tsx`)]() after being parsed by [`src/app/forecasts/page.tsx`]()
+project's data visualization component [(`ForecastChart.tsx`)](ForecastChart) after being imported into it
+by [`src/app/forecasts/page.tsx`](ForecastsPage)
 
-`tsconfig.`
+`tsconfig.json`: TypeScript configuration file for the project.

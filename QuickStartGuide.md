@@ -2,8 +2,6 @@
 
 ### Project Layout
 
-[//]: # (![root-structure.png]&#40;/assets/root-structure.png&#41;)
-
 ```text
 .
 ├── FluSight-forecast-hub
@@ -106,7 +104,7 @@ unneeded information filtered out by [[transform_data.py|TransformDataScript]].
 `locations.csv`: The file with the mapping and listing of all US state code, abbreviation and full name.
 
 Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces
-located at [[`/src/app/Interfaces/forecast-interfaces.tsx`|CustomDataInterface]].
+located at [[/src/app/Interfaces/forecast-interfaces.tsx|CustomDataInterface]].
 
 - #### src/app
 

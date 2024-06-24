@@ -1,3 +1,4 @@
+
 ## Page Routing using Next.js App Router
 
 This project is using the latest version of Next.js and also its new App Router. According to Next.js documentation, all

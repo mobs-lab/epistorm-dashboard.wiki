@@ -1,72 +1,24 @@
-## Quick Start Guide
-
-### Project Layout
-
-```text
+### Project Root
+```bash
+tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|workflow_backup'
 .
-├── FluSight-forecast-hub
-├── node_modules
+├── bash_scripts
 ├── public
+├── python_scripts
 ├── src
 ├── README.md
+├── app.yaml
 ├── next-env.d.ts
+├── next.config.js
 ├── package-lock.json
 ├── package.json
 ├── postcss.config.js
 ├── tailwind.config.js
-├── transform_data.py
-└── tsconfig.json
+└── tsconfig.jso
 ```
 
-_This is generated using `tree -L 1 --dirsfirst --sort=name` command in the root directory of the project._
 
-From Top to Bottom:
-
-- #### FluSight-forecast-hub
-
-```text
-.
-├── auxiliary-data
-├── hub-config
-├── model-metadata
-├── model-output
-├── target-data
-├── LICENSE
-└── README.md
-```
-
-`FluSight-forecast-hub`: [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) for CDC's FluSight
-Forecast Hub, where surveillance data and prediction data are
-stored.
-
-`model-output` contains the csv files of multiple prediction models' forecasts.
-
-`target-data` contains the csv files of ground truth values, or surveillance data.
-
-`auxiliary-data` is used for US state-number mapping and other auxiliary information.
-
-When developing locally, follow this workflow to make sure that submodule is up-to-date:
-
-```bash
-cd epistorm-dashboard
-git checkout main && git pull # Make sure you are in the main branch
-git submodule update && git submodule update --remote # Update submodule tracking
-git submodule foreach git pull origin main # Pull latest changes for submodule
-
-# After some changes...
-git add .
-git commit -m "message"
-git push
-```
-
-GitHub Actions are used to retrieve raw data from this submodule, then transform them, then put into `public`
-folder. See [[DataPipeline]] for more information.
-
-- #### node_modules
-
-`node_modules`: Stores actual Node.js dependencies.
-
-- #### public
+### Inside `public`:
 
 ```text
 .

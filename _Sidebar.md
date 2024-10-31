@@ -1,7 +1,7 @@
 **Main Pages**
 
 * [Home](Home)
-* [Quick Start Guide](QuickStartGuide)
+* [Quick Start Guide](Project%20Structure.md)
 
 **Data Pipeline**
 

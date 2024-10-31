@@ -1,10 +1,9 @@
-### Project Root
+# Project Root
 ```bash
 tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|workflow_backup'
 .
-├── bash_scripts
 ├── public
-├── python_scripts
+├── scripts
 ├── src
 ├── README.md
 ├── app.yaml
@@ -17,105 +16,151 @@ tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|wo
 └── tsconfig.jso
 ```
 
+---
 
-### Inside `public`:
+## Inside `public`:
 
-```text
+`public` folder stores all static assets that the website needs. Next.js bundles and parses static assets inside this folder automatically in building process and every asset will turn into chunks of resources accessed by JS engine.
+
+```bash
 .
 ├── data
+│   ├── archive
+│   │   ├── CEPH-Rtrend_fluH
+│   │   ├── MIGHTE-Nsemble
+│   │   └── MOBS-GLEAM_FLUH
 │   ├── ground-truth
+│   │   ├── historical-data
 │   │   └── target-hospital-admissions.csv
 │   ├── processed
 │   │   ├── CEPH-Rtrend_fluH
+│   │   ├── FluSight-ensemble
 │   │   ├── MIGHTE-Nsemble
 │   │   ├── MOBS-GLEAM_FLUH
 │   │   └── NU_UCSD-GLEAM_AI_FLUH
 │   ├── unprocessed
 │   │   ├── CEPH-Rtrend_fluH
+│   │   ├── FluSight-ensemble
 │   │   ├── MIGHTE-Nsemble
 │   │   ├── MOBS-GLEAM_FLUH
 │   │   └── NU_UCSD-GLEAM_AI_FLUH
-│   └── locations.csv
-├── Routes.png
+│   ├── locations.csv
+│   └── thresholds.csv
 ├── about.md
-├── gz_2010_us_040_00_20m.json
+├── epistorm-logo.png
+├── fluforecast-logo.png
 ├── gz_2010_us_040_00_5m.json
-└── placeholder_logo.png
+└── states-10m.json
 ```
 
-`public` folder stores all static assets that the website needs.
 
-`data/ground-truth`: `target-hospital-admissions.csv` contains ground truth data (surveillance data) that shows actual
-infection cases for given pathogen in given dates.
 
-`data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, with
-unneeded information filtered out by [[transform_data.py|TransformDataScript]].
+`data/ground-truth`: 
+- `target-hospital-admissions.csv` contains ground truth data (surveillance data) that shows actual flu-hospitalization information.
+- `historical-data/` contains historical csv files containing flu-hospitalization information that are redacted and corrected later (thus the data we see in current time). Format is the same as `target-hospital-admissions.csv`. See [About Historical Ground Data](Data-Pipeline/HistoricalSurveillanceData.md) for more information.
+
+`data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, after going through [Data Transformation](Data-Pipeline/TransformDataScript.md).
 
 `data/unprocessed`: Stores multiple model's forecasts in CSV format, before transformation and handling.
 
 `locations.csv`: The file with the mapping and listing of all US state code, abbreviation and full name.
 
-Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces
-located at [[/src/app/Interfaces/forecast-interfaces.tsx|CustomDataInterface]].
+`thresholds.csv`: Contains raw information about thresholds calculated using overall data. Is used by [Nowcast Components](MainComponents/Nowcast/NowcastComponents.md)
 
-- #### src/app
+Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces located at [Custom Interfaces](Data-Pipeline/CustomDataInterface.md).
 
-```text
+---
+
+## `scripts` Directory
+
+```bash
 .
+├── data_retrieval.sh
+├── setup_directories.sh
+├── transform_archive.py
+└── transform_data.py
+
+1 directory, 4 files
+```
+
+This directory contains:
+
+`data_retrieval.sh` 
+
+---
+
+## `src/app` Directory
+
+```bash
+tree -L 3 src
+```
+
+```bash
+src
 └── app
     ├── CSS
-    │   ├── globals.css
-    │   └── material-tailwind-wrapper.tsx
+    │   ├── EvaluationsPage.css
+    │   ├── StyledDatePicker.css
+    │   ├── globals.css                   # All Styles for dashboard here
+    │   ├── material-tailwind-wrapper.tsx
+    │   └── reset.css
     ├── Components
-    │   ├── dashboard
+    │   ├── BackgroundInfoContent.tsx
     │   ├── Footer.tsx
     │   ├── Header.tsx
     │   ├── HomePageWelcome.tsx
     │   └── InfoPage.tsx
     ├── Interfaces
-    │   └── forecast-interfaces.tsx
+    │   ├── forecast-interfaces.tsx
+    │   └── modelColors.ts
     ├── background
-    │   ├── layout.tsx
-    │   └── page.tsx
-    ├── contact
     │   ├── layout.tsx
     │   └── page.tsx
     ├── evaluations
     │   ├── layout.tsx
     │   └── page.tsx
     ├── forecasts
+    │   ├── forecasts-components      # Dashboard Visualizations in here
     │   ├── layout.tsx
+    │   ├── page-clone.tsx
     │   └── page.tsx
-    ├── store
-    │   ├── filterSlice.ts
-    │   ├── groundTruthSlice.ts
-    │   ├── hooks.ts
-    │   ├── index.ts
-    │   ├── locationSlice.ts
-    │   └── predictionsSlice.ts
+    ├── icon.png
     ├── layout.tsx
     ├── loading.tsx
     ├── not-found.tsx
-    └── page.tsx
+    ├── page.tsx
+    └── store
+        ├── filterSlice.ts
+        ├── groundTruthSlice.ts
+        ├── historicalGroundTruthSlice.ts
+        ├── hooks.ts
+        ├── index.ts
+        ├── locationSlice.ts
+        ├── nowcastTrendsSlice.ts
+        ├── predictionsSlice.ts
+        └── stateThresholdsSlice.ts
+
+10 directories, 33 file
 ```
+(Taken at 2024-10-31 12:57)
 
-_Note: The project is using Next.js's new App Router instead of their previous page router.
-See [Next.js App Router Documentation](https://nextjs.org/docs/app) for more information._
+_Note: The project is using Next.js's new App Router. See [Next.js App Router Documentation](https://nextjs.org/docs/app) for more information._
 
-In `/src/app` folder are all the components, the layouts (see Next.js Layout), the custom styling, the custom
-interfaces, Redux Store and the pages.
+**Main Source Code** reside within `src/app` directory.
 
-`/Component` stores all the React components, including both static and dynamic components. All components
-use `use client` in this project since data are attached to bundled website during build.
+`/CSS` stores
 
-`/Interfaces` stores all the custom interfaces used in the project. These interfaces are used to type-check the data
-that are being passed around the components.
+`/Components` stores all Static, site-wide React components. See [[StaticComponents]].
 
-`/background`, `/contact`, `/evaluations`, `/forecasts` are the folders that contain the layout and page components for
-each page of the website.
+`/Interfaces` stores all the custom interfaces used in the project. These interfaces are used to type-check the data that are being passed around the components. See [[CustomDataInterface]].
 
-`/store` contains the Redux store, which is used to manage the state of the application. The store is divided into
-slices, each slice is responsible for managing a specific part of the state.
+
+> [!NOTE]
+> No longer serving `/background` and `/contact` page on epistorm.
+
+~~`/background`, `/contact`,~~ `/evaluations`, `/forecasts` are the folders that contain the layout and page components for each page of the website. See [ForecastsPage](SitePages/ForecastsPage.md) and [EvaluationsPage](SitePages/EvaluationsPage.md) for detail.
+
+`/store` contains the Redux store, which is used to manage the state of the application. The store is divided into slices, each slice is responsible for managing a specific part of the state. See [[StateManagement]].
 
 `/layout.tsx` is the layout component that wraps around all the pages. It contains the header and footer components.
 
@@ -123,7 +168,7 @@ slices, each slice is responsible for managing a specific part of the state.
 
 `/not-found.tsx` is the 404 page that is displayed when the user navigates to a page that does not exist.
 
-`/page.tsx` is the main page component that is used to render the pages.
+`/page.tsx` is the default page, or the landing page. In our use case we do not display anything other than the child pages, which are Forecasts and Evaluations.
 
 - #### Project Configuration Files
 
@@ -131,18 +176,11 @@ slices, each slice is responsible for managing a specific part of the state.
 
 `package-lock.json`: Lock file for Node.js dependencies, generated by npm.
 
-`package.json`: Node.js project configuration file, contains the list of declared dependencies and scripts to run, build
-or test the project.
+`package.json`: Node.js project configuration file, contains the list of declared dependencies and scripts to run, build or test the project.
 
 `postcss.config.js`: Tailwind CSS is added into postcss configurations as a plugin.
 
 `tailwind.config.js`: Tailwind CSS configuration file. Configured according
-to [Tailwind CSS with Next.js](https://tailwindcss.com/docs/guides/nextjs). In here, we are declaring what file to scan
-for Tailwind CSS classes, using regex. Theme, extension, and other plugins or other configurations should be declared
-here.
-
-`transform_data.py`: Python script to transform raw data from FluSight Forecast Hub into a format that can be used by
-project's data visualization component [(`ForecastChart.tsx`)](ForecastChart) after being imported into it
-by [`src/app/forecasts/page.tsx`](ForecastsPage)
+to [Tailwind CSS with Next.js](https://tailwindcss.com/docs/guides/nextjs). In here, we are declaring what file to scan for Tailwind CSS classes, using regex. Theme, extension, and other plugins or other configurations should be declared here.
 
 `tsconfig.json`: TypeScript configuration file for the project.

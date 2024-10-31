@@ -54,4 +54,4 @@ _5. Or, Start the server, in production mode, after building the project:_
 ```npm run build && npm run start```
 
 
-**Then, please read [[Quick Start Guide | Project Structure]] for quick start**
+**Then, please read [Project Structure](<Project Structure.md>) for quick start**

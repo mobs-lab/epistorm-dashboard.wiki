@@ -11,14 +11,10 @@
 
 **Site Pages**
 
-* [Landing Page/Home](LandingPage)
-* [Contact Page](ContactPage)
-* [Background Page](BackgroundPage)
 * [Forecasts Page](ForecastsPage)
 * [Evaluations Page](EvaluationsPage)
 
 **Static Components**
-
 * [Header](Header)
 * [Footer](Footer)
 * [HomePageWelcome](HomePageWelcome)

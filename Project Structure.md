@@ -53,8 +53,6 @@ tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|wo
 └── states-10m.json
 ```
 
-
-
 `data/ground-truth`: 
 - `target-hospital-admissions.csv` contains ground truth data (surveillance data) that shows actual flu-hospitalization information.
 - `historical-data/` contains historical csv files containing flu-hospitalization information that are redacted and corrected later (thus the data we see in current time). Format is the same as `target-hospital-admissions.csv`. See [About Historical Ground Data](Data-Pipeline/HistoricalSurveillanceData.md) for more information.
@@ -83,9 +81,9 @@ Locations, the shapes of surveillance data and prediction data are parsed by fro
 1 directory, 4 files
 ```
 
-This directory contains:
+This directory contains the bash shell scripts and python scripts necessary for the [data pipeline](Data-Pipeline/DataPipeline.md)
 
-`data_retrieval.sh` 
+See [CI/CD Pipeline](<CICD Pipeline/GitHub Action for Data Pipeline.md>) and [Data Pipeline](Data-Pipeline/DataPipeline.md) for more information.
 
 ---
 
@@ -170,7 +168,11 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 
 `/page.tsx` is the default page, or the landing page. In our use case we do not display anything other than the child pages, which are Forecasts and Evaluations.
 
-- #### Project Configuration Files
+`/store/` is where Redux.js toolkit and all its files can be found. Please see [Redux Usage in Project](StateManagement/StateManagement.md) for detailed information.
+
+### Project Configuration Files
+
+`app.yaml`: Contains deployment instructions for Google Cloud App Engine only. For more information see [Deployment to Google Cloud App Engine](<CICD Pipeline/Google Cloud Deployment.md>)
 
 `next-env.d.ts`: TypeScript declaration file for Next.js.
 

@@ -27,7 +27,8 @@
 * [Dashboard/RiskLevelGauge](RiskLevelGauge)
 * [Dashboard/SingleStateMap](SingleStateMap)
 * [Dashboard/StateMap](StateMap)
-* [Dashboard/FiltersPanel](FiltersPane)
+* [Dashboard/SettingsPanel](SettingsPanel)
+* [[SettingsPanel|Dashboard/SettingsPanel]]
 
 **Styling**
 

@@ -55,17 +55,17 @@ tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|wo
 
 `data/ground-truth`: 
 - `target-hospital-admissions.csv` contains ground truth data (surveillance data) that shows actual flu-hospitalization information.
-- `historical-data/` contains historical csv files containing flu-hospitalization information that are redacted and corrected later (thus the data we see in current time). Format is the same as `target-hospital-admissions.csv`. See [About Historical Ground Data](Data-Pipeline/HistoricalSurveillanceData.md) for more information.
+- `historical-data/` contains historical csv files containing flu-hospitalization information that are redacted and corrected later (thus the data we see in current time). Format is the same as `target-hospital-admissions.csv`. See [About Historical Ground Data](HistoricalSurveillanceData) for more information.
 
-`data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, after going through [Data Transformation](Data-Pipeline/TransformDataScript.md).
+`data/processed`: This folder stores multiple model's forecasts in CSV format, each model in a separate file, after going through [Data Transformation](TransformDataScript).
 
 `data/unprocessed`: Stores multiple model's forecasts in CSV format, before transformation and handling.
 
 `locations.csv`: The file with the mapping and listing of all US state code, abbreviation and full name.
 
-`thresholds.csv`: Contains raw information about thresholds calculated using overall data. Is used by [Nowcast Components](MainComponents/Nowcast/NowcastComponents.md)
+`thresholds.csv`: Contains raw information about thresholds calculated using overall data. Is used by [Nowcast Components](NowcastComponents)
 
-Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces located at [Custom Interfaces](Data-Pipeline/CustomDataInterface.md).
+Locations, the shapes of surveillance data and prediction data are parsed by frontend and adhere to custom Interfaces located at [Custom Interfaces](CustomDataInterface).
 
 ---
 
@@ -81,9 +81,9 @@ Locations, the shapes of surveillance data and prediction data are parsed by fro
 1 directory, 4 files
 ```
 
-This directory contains the bash shell scripts and python scripts necessary for the [data pipeline](DataPipeline.md)
+This directory contains the bash shell scripts and python scripts necessary for the [data pipeline](DataPipeline)
 
-See [CI/CD Pipeline](<CICD Pipeline/GitHub Action for Data Pipeline.md>) and [Data Pipeline](DataPipeline.md) for more information.
+See [CI/CD Pipeline](GitHub-Action-for-Data-Pipeline) and [Data Pipeline](DataPipeline) for more information.
 
 ---
 

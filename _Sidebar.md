@@ -28,9 +28,8 @@
 * [Dashboard/SingleStateMap](SingleStateMap)
 * [Dashboard/StateMap](StateMap)
 * [Dashboard/SettingsPanel](SettingsPanel)
-* [[Dashboard/SettingsPanel|SettingsPanel]]
-
-**Styling**
+* [[action|GitHub Action for Data Pipeline]]
+**Styling** 
 
 * [Tailwind CSS Usage](TailwindCSSUsage)
 * [Styling Guide](StylingGuide)

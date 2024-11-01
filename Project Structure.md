@@ -81,9 +81,9 @@ Locations, the shapes of surveillance data and prediction data are parsed by fro
 1 directory, 4 files
 ```
 
-This directory contains the bash shell scripts and python scripts necessary for the [data pipeline](Data-Pipeline/DataPipeline.md)
+This directory contains the bash shell scripts and python scripts necessary for the [data pipeline](DataPipeline.md)
 
-See [CI/CD Pipeline](<CICD Pipeline/GitHub Action for Data Pipeline.md>) and [Data Pipeline](Data-Pipeline/DataPipeline.md) for more information.
+See [CI/CD Pipeline](<CICD Pipeline/GitHub Action for Data Pipeline.md>) and [Data Pipeline](DataPipeline.md) for more information.
 
 ---
 
@@ -148,7 +148,7 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 
 `/CSS` stores
 
-`/Components` stores all Static, site-wide React components. See [[StaticComponents]].
+`/Components` stores all Static, site-wide React components. See [Static Components](StaticComponents).
 
 `/Interfaces` stores all the custom interfaces used in the project. These interfaces are used to type-check the data that are being passed around the components. See [[CustomDataInterface]].
 
@@ -156,7 +156,7 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 > [!NOTE]
 > No longer serving `/background` and `/contact` page on epistorm.
 
-~~`/background`, `/contact`,~~ `/evaluations`, `/forecasts` are the folders that contain the layout and page components for each page of the website. See [ForecastsPage](SitePages/ForecastsPage.md) and [EvaluationsPage](SitePages/EvaluationsPage.md) for detail.
+~~`/background`, `/contact`,~~ `/evaluations`, `/forecasts` are the folders that contain the layout and page components for each page of the website. See [ForecastsPage](ForecastsComponents) and [EvaluationsPage](EvaluationsComponents) for detail.
 
 `/store` contains the Redux store, which is used to manage the state of the application. The store is divided into slices, each slice is responsible for managing a specific part of the state. See [[StateManagement]].
 
@@ -168,11 +168,11 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 
 `/page.tsx` is the default page, or the landing page. In our use case we do not display anything other than the child pages, which are Forecasts and Evaluations.
 
-`/store/` is where Redux.js toolkit and all its files can be found. Please see [Redux Usage in Project](StateManagement/StateManagement.md) for detailed information.
+`/store/` is where Redux.js toolkit and all its files can be found. Please see [Redux Usage in Project](StateManagement) for detailed information.
 
 ### Project Configuration Files
 
-`app.yaml`: Contains deployment instructions for Google Cloud App Engine only. For more information see [Deployment to Google Cloud App Engine](<CICD Pipeline/Google Cloud Deployment.md>)
+`app.yaml`: Contains deployment instructions for Google Cloud App Engine only. For more information see [Deployment to Google Cloud](Google Cloud Deployment)
 
 `next-env.d.ts`: TypeScript declaration file for Next.js.
 

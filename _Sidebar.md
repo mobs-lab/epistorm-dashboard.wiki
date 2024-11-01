@@ -22,13 +22,16 @@
 
 **Main Components**
 
+* [Forecast Visualization Components](ForecastComponents)
+* [Nowcast Visualization Components](NowcastComponents)
+* [Settings Components](SettingsComponents)
 * [Dashboard/ForecastChart](ForecastChart)
 * [Dashboard/Evaluations](Evaluations)
 * [Dashboard/RiskLevelGauge](RiskLevelGauge)
 * [Dashboard/SingleStateMap](SingleStateMap)
 * [Dashboard/StateMap](StateMap)
 * [Dashboard/SettingsPanel](SettingsPanel)
-* [[action|GitHub Action for Data Pipeline]]
+
 **Styling** 
 
 * [Tailwind CSS Usage](TailwindCSSUsage)

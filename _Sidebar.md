@@ -28,7 +28,7 @@
 * [Dashboard/SingleStateMap](SingleStateMap)
 * [Dashboard/StateMap](StateMap)
 * [Dashboard/SettingsPanel](SettingsPanel)
-* [[SettingsPanel|Dashboard/SettingsPanel]]
+* [[Dashboard/SettingsPanel|SettingsPanel]]
 
 **Styling**
 

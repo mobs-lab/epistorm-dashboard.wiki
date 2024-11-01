@@ -1,3 +1,6 @@
+> [!WARNING]
+> Project undergoing migration to Google Cloud Platform, content subject to frequent change
+
 ## About Data
 
 The four teams and their synoptic models' metadata are:
@@ -44,7 +47,7 @@ What's inside:
 
 `auxiliary-data` is used for location data and other kinds of helpful non-essential data.
 
-> [!IMPORTANT] Making Sure Submodule Is Updated
+> [!IMPORTANT]
 > When developing locally, follow this workflow below to make sure that submodule is up-to-date.
 ```bash
 cd epistorm-dashboard

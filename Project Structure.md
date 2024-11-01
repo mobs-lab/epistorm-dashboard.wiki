@@ -156,9 +156,9 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 > [!NOTE]
 > No longer serving `/background` and `/contact` page on epistorm.
 
-~~`/background`, `/contact`,~~ `/evaluations`, `/forecasts` are the folders that contain the layout and page components for each page of the website. See [ForecastsPage](ForecastsComponents) and [EvaluationsPage](EvaluationsComponents) for detail.
+~~`/background`, `/contact`,~~ `/evaluations`, `/forecasts` are the folders that contain the layout and page components for each page of the website. See [ForecastsPage](ForecastsPage) and [EvaluationsPage](EvaluationsPage) for detail.
 
-`/store` contains the Redux store, which is used to manage the state of the application. The store is divided into slices, each slice is responsible for managing a specific part of the state. See [[StateManagement]].
+`/store` contains the Redux store, which is used to manage the state of the application. The store is divided into slices, each slice is responsible for managing a specific part of the state. See [StateManagement](StateManagement).
 
 `/layout.tsx` is the layout component that wraps around all the pages. It contains the header and footer components.
 
@@ -167,8 +167,6 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 `/not-found.tsx` is the 404 page that is displayed when the user navigates to a page that does not exist.
 
 `/page.tsx` is the default page, or the landing page. In our use case we do not display anything other than the child pages, which are Forecasts and Evaluations.
-
-`/store/` is where Redux.js toolkit and all its files can be found. Please see [Redux Usage in Project](StateManagement) for detailed information.
 
 ### Project Configuration Files
 

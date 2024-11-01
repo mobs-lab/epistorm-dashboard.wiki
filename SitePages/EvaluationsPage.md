@@ -1,3 +1,4 @@
-**_See [Pages Overview](PagesOverview) for critical info regarding all pages, including this one_**
+> [!WARNING]
+> Project undergoing migration to Google Cloud Platform, content subject to frequent change
 
 WIP

@@ -1,38 +1,33 @@
 **Main Pages**
 
 * [Home](Home)
-* [Quick Start Guide](Project%20Structure)
+* [Quick Start Guide](Project-Structure)
+* [(Ongoing) Migration to GCP](MigrationDocumentation)
 
 **Data Pipeline**
 
 * [Data Pipeline](DataPipeline)
 * [Data Transformation Script](TransformDataScript)
 * [Custom data interface for wrapping processed csv into React Components](CustomDataInterface)
-
-**Site Pages**
-
-* [Forecasts Page](ForecastsPage)
-* [Evaluations Page](EvaluationsPage)
+* [Data Fetching API](DataFetchingAPI)
 
 **Static Components**
+
 * [Header](Header)
-* [Footer](Footer)
-* [HomePageWelcome](HomePageWelcome)
-* [InfoPage](InfoPage)
 
-**Main Components**
+**Visualizations**
 
-* [Forecast Visualization Components](ForecastComponents)
-* [Nowcast Visualization Components](NowcastComponents)
-* [Settings Components](SettingsComponents)
-* [Dashboard/ForecastChart](ForecastChart)
-* [Dashboard/Evaluations](Evaluations)
-* [Dashboard/RiskLevelGauge](RiskLevelGauge)
-* [Dashboard/SingleStateMap](SingleStateMap)
-* [Dashboard/StateMap](StateMap)
-* [Dashboard/SettingsPanel](SettingsPanel)
+* [Forecast Page](ForecastPage)
+	* [Forecast Visualization Components](ForecastComponents)
+	* [Nowcast Visualization Components](NowcastComponents)
+	* [Settings Components](SettingsComponents)
 
-**Styling** 
+* [Evaluations Page](EvaluationsPage)
+	* WIP
+
+
+
+**Styling**
 
 * [Tailwind CSS Usage](TailwindCSSUsage)
 * [Styling Guide](StylingGuide)

@@ -90,6 +90,55 @@ interface HistoricalGroundTruthState {
 - Enables historical comparison views
 - Supports model evaluation features
 
+### 4. Location Slice
+```typescript
+interface LocationState {
+    data: LocationData[];  // LocationData contains state information and population
+}
+```
+
+**Purpose**: Stores Location Data
+
+
+### 5. Nowcast Trends Slice
+```typescript
+interface NowcastTrendsCollection {
+    allData: NowcastTrendByModel[];  // Trend analysis by model
+}
+```
+
+**Purpose**: Current trend analysis management
+- Tracks trend directions (increase/decrease/stable)
+- Maintains model-specific trend predictions
+- Supports risk level visualizations
+
+
+### 6. Predictions Slice
+```typescript
+interface PredictionsState {
+    data: ModelPrediction[];  // Forecast data from multiple models
+}
+```
+
+**Purpose**: Model forecast data management
+- Stores predictions from multiple models
+- Maintains confidence intervals
+- Tracks forecast horizons
+
+
+### 4. State Thresholds Slice
+```typescript
+interface StateThresholdsState {
+    data: StateThresholds[];  // Risk level thresholds by state
+}
+```
+
+**Purpose**: Risk level threshold management
+- Defines risk level boundaries
+- State-specific threshold values
+- Supports risk assessment visualizations
+
+
 ## State Management Patterns
 
 ### 1. Centralized Data Loading

@@ -24,9 +24,6 @@ This project uses [Redux Toolkit](https://redux-toolkit.js.org/introduction/gett
 
 ### Loading Phase
 
-> [!NOTE]
-> Currently Building Evaluations Page, expect changes here 
-
 The application implements a two-phase data loading strategy:
 
 1. **Initial Data Loading** (`forecasts/page.tsx`) 
@@ -179,15 +176,3 @@ const dispatch = useAppDispatch();
 dispatch(updateSelectedState({ stateName: "California", stateNum: "06" }));
 dispatch(setGroundTruthData(processedData));
 ```
-
-## Integration Points
-
-### 1. Visualization Components
-- Chart components subscribe to relevant state
-- Filter panels dispatch state updates
-- Risk level indicators react to state changes
-
-### 2. Data Loading
-- Page components handle initial data loading
-- Error states managed through Redux
-- Loading states tracked for UI feedback

@@ -1,4 +1,5 @@
 # Project Root
+
 ```bash
 tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|workflow_backup'
 .
@@ -53,7 +54,8 @@ tree -L 1 --dirsfirst --sort=name -I 'node_modules|FluSight-forecast-hub|venv|wo
 └── states-10m.json
 ```
 
-`data/ground-truth`: 
+`data/ground-truth`:
+
 - `target-hospital-admissions.csv` contains ground truth data (surveillance data) that shows actual flu-hospitalization information.
 - `historical-data/` contains historical csv files containing flu-hospitalization information that are redacted and corrected later (thus the data we see in current time). Format is the same as `target-hospital-admissions.csv`. See [About Historical Ground Data](HistoricalSurveillanceData) for more information.
 
@@ -140,18 +142,18 @@ src
 
 10 directories, 33 file
 ```
+
 (Taken at 2024-10-31 12:57)
 
 _Note: The project is using Next.js's new App Router. See [Next.js App Router Documentation](https://nextjs.org/docs/app) for more information._
 
 **Main Source Code** reside within `src/app` directory.
 
-`/CSS` stores
+`/CSS` stores styling logic. See 
 
 `/Components` stores all Static, site-wide React components. See [Static Components](StaticComponents).
 
-`/Interfaces` stores all the custom interfaces used in the project. These interfaces are used to type-check the data that are being passed around the components. See [[CustomDataInterface]].
-
+`/Interfaces` stores all the custom interfaces used in the project. See [CustomDataInterface](CustomDataInterface).
 
 > [!NOTE]
 > No longer serving `/background` and `/contact` page on epistorm.

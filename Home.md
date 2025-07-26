@@ -3,11 +3,9 @@
 ## Deployment
 
 ### Google Cloud Platform w/ Dedicated Domain
+
 [Epistorm Dashboard Deployed on Google Cloud](https://fluforecast.epistorm.org)
 (DNS Managed on [Google Cloud](https://console.cloud.google.com))
-
-### Netlify
-[Epistorm-Dashboard Deployed on Netlify](https://fluforecast.netlify.app/)
 
 ## Project Overview
 
@@ -33,25 +31,24 @@ Web-based Data Visualization platform built on:
 
 2. Clone the repository to your local machine:
 
-```git clone https://github.com/mobs-lab/epistorm-dashboard.git --recurse-submodules```
+`git clone https://github.com/mobs-lab/epistorm-dashboard.git`
 
-_Note_: The `--recurse-submodules` flag is used to clone the submodule, which is the FluSight-forecast-hub repository.
+_**Note**: Run command with `--recurse-submodules` to force obtain newest data_
 
 3. Go to project root directory and install the dependencies:
 
-```cd epistorm-dashboard```
+`cd epistorm-dashboard`
 
-```npm install```
+`npm install`
 
 4. Start the development server:
 
-```npm run dev```
+`npm run dev`
 
 Then go to [http://localhost:3000](http://localhost:3000) in your browser.
 
-_5. Or, Start the server, in production mode, after building the project:_
+_5. Or, access the site, in production mode, after building the project:_
 
-```npm run build && npm run start```
-
+`npm run build && npm run start`
 
 **Then, please read [Project Structure](Project-Structure) for quick start**

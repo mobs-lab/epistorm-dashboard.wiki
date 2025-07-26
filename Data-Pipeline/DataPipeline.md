@@ -26,7 +26,7 @@ Location and name of auxiliary data: `FluSight-forecast-hub/auxiliary-data/locat
 
 #### FluSight-forecast-hub
 
-Using the power of [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), the data source is recursively contained within this project to allow easier syncing of data and [[|better integration with GitHub CI/CD]].
+Using the power of [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), the data source is recursively contained within this project to allow easier syncing of data and better integration with GitHub CI/CD.
 
 What's inside:
 
@@ -48,7 +48,7 @@ What's inside:
 `auxiliary-data` is used for location data and other kinds of helpful non-essential data.
 
 > [!IMPORTANT]
-> When developing locally, follow this workflow below to make sure that submodule is up-to-date.
+> When developing locally, follow this workflow below to make sure that submodule is up-to-date.  
 ```bash
 cd epistorm-dashboard
 git checkout main && git pull # Make sure you are in the main branch
@@ -60,3 +60,9 @@ git add .
 git commit -m "message"
 git push
 ```
+
+## Data Preparation
+
+See [how a Python data processing module prepares, pre-processes](/DataProcessing) the above data;
+
+And passes them on to [the frontend state management (Redux)](/StateManagement).

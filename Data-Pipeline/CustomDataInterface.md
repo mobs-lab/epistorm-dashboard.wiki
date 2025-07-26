@@ -198,23 +198,6 @@ interface ChartProps {
 }
 ```
 
-## Development Note
-
-1. **Date Handling**
-   - Always use UTC dates for consistency
-   - Convert string dates using parseISO
-   - Use isUTCDateEqual for comparisons
-
-2. **State Identification**
-   - Maintain state numbers as strings
-   - Use consistent identification across interfaces
-   - Include both codes and full names
-
-3. **Numerical Data**
-   - Convert string numbers using the + operator
-   - Handle missing data with sentinel values
-   - Validate numerical ranges
-
 ## Related Documentation
 
 - [Data Processing Pipeline](DataPipeline)

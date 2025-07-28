@@ -9,7 +9,7 @@
 - [Data Source & Retrieval](DataOverview)
 - [Python Data Processing](DataProcessing)
   - [Date, Time and Partitioning of Surveillance & Prediction Data](AboutDateTime)
-- [Frontend Data Management]()
+- [Frontend Data Management](StateManagement)
 
 **Static Components**
 

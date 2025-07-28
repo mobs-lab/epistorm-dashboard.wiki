@@ -1,8 +1,7 @@
 **Main Pages**
 
 - [Home](Home)
-- [Quick Start Guide](Project-Structure)
-- [(Ongoing) Migration to hybrid-stack architecture](MigrationDocumentation)
+- [(Ongoing) Frontend & backend Architecture)](Project-Structure)
 
 **Data Pipeline**
 

@@ -1,3 +1,11 @@
+# Project Structure
+
+**Note: Currently undergoing refactorization, diagram is subject to change**
+
+Diagram of frontend & backend logic, components, and data flow:
+
+![Architecture Diagram & Data Pipeline](assets/architecture.png)
+
 # Project Root
 
 ```bash
@@ -149,7 +157,7 @@ _Note: The project is using Next.js's new App Router. See [Next.js App Router Do
 
 **Main Source Code** reside within `src/app` directory.
 
-`/CSS` stores styling logic. See 
+`/CSS` stores styling logic. See
 
 `/Components` stores all Static, site-wide React components. See [Static Components](StaticComponents).
 

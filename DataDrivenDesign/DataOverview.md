@@ -67,6 +67,6 @@ See []()
 
 ## Data Preparation
 
-See [how a Python data processing module prepares, pre-processes](/DataProcessing) the above data;
+See [how a Python data processing module prepares, pre-processes](DataProcessing) the above data;
 
-And passes them on to [the frontend state management (Redux)](/StateManagement).
+And passes them on to [the frontend state management (Redux)](StateManagement).

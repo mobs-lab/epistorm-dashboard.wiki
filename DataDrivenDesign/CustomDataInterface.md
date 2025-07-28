@@ -197,8 +197,3 @@ interface ChartProps {
     thresholds: StateThresholds;
 }
 ```
-
-## Related Documentation
-
-- [Data Processing Pipeline](DataPipeline)
-- [State Management](StateManagement)

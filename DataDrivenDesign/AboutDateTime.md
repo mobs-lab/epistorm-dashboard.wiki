@@ -1,2 +1,2 @@
 # Graph of how Forecast Seasons works, and what each season is partitioned into, for visualization components
-![alt text](date-time-doc-aio.drawio.png)
+![Diagram of timeline, important dates and season parsing](dateTimeDocAio)

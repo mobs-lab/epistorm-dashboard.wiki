@@ -1,3 +1,4 @@
+# TODO: WIP, need to incorporate the new Dates-manipulation implementation, coordinate this with the new Forecast-side data
 # Component: SingleModelHorizonPlot
 
 ## 1. Purpose
@@ -16,7 +17,7 @@ This component is controlled by the following filters from the `evaluationsSingl
 -   `evaluationsSingleModelViewDateStart`: (Date) The start of the selected time period (from the season selector).
 -   `evaluationSingleModelViewDateEnd`: (Date) The end of the selected time period.
 
-__Note: The `DateStart` and `DateEnd` are statically fixed-options for all archived seasons. For the ongoing season, the start date is fixed, end date is dynamically calculated in Python then joined together with other options.
+__Note: ~~The `DateStart` and `DateEnd` are statically fixed-options for all archived seasons. For the ongoing season, the start date is fixed, end date is dynamically calculated in Python then joined together with other options.~~ See [Important Dates and Usage](/AboutDateTime)
 
 ---
 

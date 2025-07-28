@@ -6,10 +6,10 @@
 
 **Data Pipeline**
 
-- [Data Pipeline](DataPipeline)
-- [Data Transformation Script](TransformDataScript)
-- [Custom data interface for wrapping processed csv into React Components](CustomDataInterface)
-- [Data Fetching API](DataFetchingAPI)
+- [Data Source & Retrieval](DataOverview)
+- [Python Data Processing](DataProcessing)
+  - [Date, Time and Partitioning of Surveillance & Prediction Data](AboutDateTime)
+- [Frontend Data Management]()
 
 **Static Components**
 
@@ -22,10 +22,12 @@
 
   - [Forecast Visualization Components](ForecastComponents)
   - [Nowcast Visualization Components](NowcastComponents)
-  - [Settings Components](SettingsComponents)
 
 - [Evaluations Page](EvaluationsPage)
-  - WIP
+
+  - [Evaluations Page Components](EvaluationsComponents)
+
+- [Settings Panel Components](SettingsComponents)
 
 **Styling**
 

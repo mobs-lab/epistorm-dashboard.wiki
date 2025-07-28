@@ -61,6 +61,10 @@ git commit -m "message"
 git push
 ```
 
+## Data Fetching
+
+See []()
+
 ## Data Preparation
 
 See [how a Python data processing module prepares, pre-processes](/DataProcessing) the above data;

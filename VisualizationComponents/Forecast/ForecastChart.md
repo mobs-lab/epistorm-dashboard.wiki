@@ -1,311 +1,66 @@
-# ForecastChart Component
+# Component: ForecastChart
 
-ForecastChart (Weekly Hospital Admissions Forecast) is a D3.js-based visualization component for displaying hospital admissions forecasts. It renders both historical data and model predictions with interactive features and confidence intervals.
+## 1. Purpose
 
-## Component Architecture
+The `ForecastChart` is the primary visualization of the application. It displays a time-series chart of weekly hospital admissions for a selected location. It is designed to provide a comprehensive view by overlaying historical ground truth data, current ground truth data, and multi-model forecasts with their associated prediction intervals.
 
-### State Management
-```typescript
-// Component State managed using UseState
-interface ChartState {
-    chartDimensions: {
-        width: number;
-        height: number;
-    };
-    initialDataLoaded: boolean;
-    zoomLevel: number;
-}
+---
 
-// Redux State Dependencies
-interface ReduxState {
-    groundTruthData: DataPoint[];
-    predictionsData: ModelPrediction[];
-    historicalGroundTruthData: HistoricalDataEntry[];
-    filter: {
-        userSelectedWeek: Date;
-        USStateNum: string;
-        forecastModel: string[];
-        numOfWeeksAhead: number;
-        dateStart: Date;
-        dateEnd: Date;
-        yAxisScale: string;
-        confidenceInterval: string[];
-        historicalDataMode: boolean;
-    };
-}
-```
+## 2. Dependant Filters (from Redux)
 
-## Core Functions
+This component's view is controlled by the `forecastSettings` slice.
 
-### Margin Calculation
-```typescript
-function calculateMargins() {
-    // Dynamically calculates chart margins based on zoom level
-    const zoomFactor = Math.max(1, zoomLevel);
-    return {
-        marginTop: Math.max(20 + (zoomFactor * 12), height * 0.1),
-        marginBottom: Math.max(20 + (zoomFactor * 25), height * 0.15),
-        marginLeft: Math.max(20 + (zoomFactor * 25), width * 0.038),
-        marginRight: Math.max(20 - (zoomFactor * 12), width * 0.02)
-    };
-}
-```
+-   **`userSelectedWeek`**: `Date` - The currently selected `referenceDate` (forecast submission week). The chart displays predictions that *originate* from this week. This is controlled by the vertical indicator line.
+-   **`USStateNum`**: `string` - The selected US state or territory code (e.g., "US", "01").
+-   **`forecastModel`**: `string[]` - An array of selected model names to be rendered on the chart.
+-   **`numOfWeeksAhead`**: `number` - The maximum forecast horizon (0-3 weeks) to display from the `userSelectedWeek`.
+-   **`dateStart` / `dateEnd`**: `Date` - The visible date range on the x-axis, controlled by the season selector and date pickers.
+-   **`yAxisScale`**: `"linear" | "log"` - Toggles the y-axis between linear and logarithmic scales.
+-   **`confidenceInterval`**: `string[]` - An array of selected prediction intervals to display (e.g., `["50", "90"]`).
+-   **`historicalDataMode`**: `boolean` - Toggles the display of historical ground truth data for comparison.
 
-### Data Processing Functions
+---
 
-#### Ground Truth Data Filtering
-```typescript
-function filterGroundTruthData(data: DataPoint[], state: string, dateRange: [Date, Date]) {
-    // Filters data by state and date range
-    return data
-        .filter(d => d.stateNum === state)
-        .filter(d => d.date >= dateRange[0] && d.date <= dateRange[1]);
-}
-```
+## 3. Key Interactions
 
-#### Prediction Data Processing
-```typescript
-function processPredictionData(
-    allPredictions: ModelPrediction[], 
-    selectedModels: string[], 
-    state: string, 
-    selectedWeek: Date, 
-    weeksAhead: number, 
-    confidenceIntervals: string[]
-) {
-    /* Creates a structured object containing:
-     * - Filtered predictions by model
-     * - Confidence interval calculations
-     * - Date-aligned predictions
-     * Handles DST transitions with 2-hour buffer
-     */
-}
-```
+-   **Hover:** Moving the mouse over the chart area displays a vertical "follow line" that snaps to the nearest weekly data point. A detailed corner tooltip appears, showing ground truth, historical data (if active), and prediction details for all selected models for that week.
+-   **Click:** Clicking on the chart sets the main vertical indicator to that week. This updates the `userSelectedWeek` in Redux, which in turn causes the chart to re-render the forecast projections originating from that newly selected week. There can only be one selected week at all times.
+-   **Click & Drag:** Clicking and dragging the mouse across the chart updates the vertical indicator in real-time, allowing users to step through different forecast weeks rapidly.
 
-### Scale and Axis Creation
-```typescript
-function createScalesAndAxes(
-    ground: DataPoint[], 
-    predictions: {}, 
-    chartWidth: number, 
-    chartHeight: number, 
-    yAxisScale: string
-) {
-    /* Creates and configures:
-     * - Time-based X-axis with Saturday ticks
-     * - Linear or logarithmic Y-axis
-     * - Axis formatting and styling
-     * - Dynamic tick generation
-     */
-}
-```
+---
 
-### Y-Axis Tick Generation
-```typescript
-function generateYAxisTicks(minValue: number, maxValue: number, isLogScale: boolean): number[] {
-    /* Generates appropriate tick values based on:
-     * - Scale type (linear/log)
-     * - Data range
-     * - Desired tick count (8)
-     * Includes special handling for both scale types
-     */
-}
-```
+## 4. Data Requirements (The Contract)
 
-### Rendering Functions
+This component is a primary consumer of the `referenceDate`-keyed `timeSeriesData` and also uses `historicalDataMap`.
 
-#### Ground Truth Data Rendering
-```typescript
-function renderGroundTruthData(
-    svg: Selection<BaseType, unknown, HTMLElement, any>,
-    data: DataPoint[],
-    xScale: ScaleTime<number, number>,
-    yScale: ScaleLinear<number, number> | ScaleLogarithmic<number, number>,
-    marginLeft: number,
-    marginTop: number
-) {
-    /* Renders:
-     * - White line for ground truth data
-     * - Data point circles
-     * - Handles missing data points
-     */
-}
-```
+### Primary Data Source: `mainData.timeSeriesData`
 
-#### Historical Data Rendering
-```typescript
-function renderHistoricalData(
-    svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
-    historicalData: HistoricalDataEntry[],
-    xScale: d3.ScaleTime<number, number>,
-    yScale: d3.ScaleLinear<number, number> | d3.ScaleLogarithmic<number, number>,
-    marginLeft: number,
-    marginTop: number
-) {
-    /* Renders:
-     * - Orange line for historical data
-     * - Larger data point circles
-     * - Filters by selected state
-     * - Handles one-week offset for comparison
-     */
-}
-```
+-   **Shape of Source Data:** The `referenceDate`-keyed, partitioned structure: `{ [seasonId]: { partitions: { ...data } } }`.
+-   **Selector (`selectDataForForecastChart`):**
+    1.  The selector receives the full `timeSeriesData` object and the `dateStart`, `dateEnd`, and `USStateNum` filters.
+    2.  It intelligently traverses only the seasons and partitions that overlap with the user's selected date range.
+    3.  It extracts all data points for the selected `USStateNum` within that range.
+    4.  It returns a clean array of time-series objects: `[{ date: referenceDate, groundTruth: {...}, predictions: { modelA: {...}, modelB: {...} } }, ...]`.
 
-#### Prediction Data Rendering
-```typescript
-function renderPredictionData(
-    svg: d3.Selection<null, unknown, null, undefined>,
-    predictionData: {},
-    xScale: d3.ScaleTime<number, number>,
-    yScale: d3.ScaleLinear<number, number>,
-    marginLeft: number,
-    marginTop: number,
-    confidenceInterval: string[],
-    isGroundTruthDataPlaceHolderOnly: boolean
-) {
-    /* Renders:
-     * - Model prediction lines
-     * - Confidence interval areas
-     * - Data point indicators
-     * - Handles multiple models
-     * - Manages color and opacity
-     */
-}
-```
+### Secondary Data Source: `mainData.historicalDataMap`
 
-### Interactive Features
+-   **Shape:** `{ [isoAssociatedDate]: { [stateNum]: { ... } } }`.
+-   **Selector (`selectHistoricalDataForWeek`):**
+    1.  Takes the `userSelectedWeek` as input.
+    2.  Calculates the associated historical date (`userSelectedWeek` - 1 week).
+    3.  Performs a direct lookup into `historicalDataMap` to get the relevant historical data for that week and state.
+    4.  Returns a simple array of `DataPoint`s.
 
-#### Vertical Indicator
-```typescript
-function renderVerticalIndicator(
-    svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
-    xScale: d3.ScaleTime<number, number>,
-    marginLeft: number,
-    marginTop: number,
-    height: number,
-    marginBottom: number
-) {
-    /* Creates:
-     * - Vertical line indicator
-     * - Date tooltip
-     * - Week number display
-     */
-}
-```
+### Component-Side Processing (Post-Refactor)
 
-#### Tooltip Management
-```typescript
-function updateCornerTooltip(
-    data: DataPoint,
-    groundTruthData: DataPoint[],
-    predictionData: any,
-    xScale: d3.ScaleTime<number, number>,
-    chartWidth: number,
-    marginLeft: number,
-    marginTop: number,
-    cornerTooltip: d3.Selection<SVGGElement, unknown, null, undefined>
-) {
-    /* Manages:
-     * - Tooltip content generation
-     * - Position calculation
-     * - Model prediction display
-     * - Confidence interval information
-     */
-}
-```
+After receiving data from selectors, the component performs final, lightweight filtering inside its main `useEffect`:
+-   It filters the `predictions` object within each data point to only include models the user has checked in `forecastModel`.
+-   It identifies the data point corresponding to `userSelectedWeek` and extracts its predictions, filtering them by `horizon <= numOfWeeksAhead` to draw the forecast lines.
 
-## Effects and Lifecycle
+---
 
-### Dimension Management
-```typescript
-useEffect(() => {
-    // Handles chart dimension updates
-    // Manages window resize events
-    // Updates zoom level detection
-}, []);
-```
+## 5. Implementation Details
 
-### Chart Rendering
-```typescript
-useEffect(() => {
-    /* Main rendering pipeline:
-     * 1. Clear existing elements
-     * 2. Calculate dimensions
-     * 3. Process data
-     * 4. Create scales
-     * 5. Render components
-     * 6. Setup interactions
-     */
-}, [chartDimensions, groundTruthData, /* other dependencies */]);
-```
-
-## Event Handling
-```typescript
-interface ChartEvents {
-    handleMouseMove: (event: any) => void;
-    handleClick: (event: any) => void;
-    handleMouseDown: (event: any) => void;
-    handleMouseUp: () => void;
-    handleMouseOut: () => void;
-}
-```
-
-## Performance Optimizations
-- Efficient data filtering and processing
-- Memoized calculations for scales and axes
-- Optimized rendering pipeline
-- Controlled component updates
-- Smart event handling
-
-## Styling Details
-```css
-/* Key Style Elements */
-.ground-truth-path {
-    stroke: white;
-    stroke-width: 1.5;
-}
-
-.historical-ground-truth-path {
-    stroke: #FFA500;
-    stroke-width: 3;
-}
-
-.confidence-area {
-    pointer-events: none;
-}
-```
-
-## Note On Error Handling
-- Data validation checks
-- Date range validation
-- Null data handling
-- Empty dataset messaging
-- Scale boundary checks
-
-
-## Usage Example
-```jsx
-// Basic implementation
-<div className="chart-container h-[500px]">
-  <ForecastChart />
-</div>
-
-// With header and controls
-<div className="flex flex-col">
-  <ForecastChartHeader />
-  <div className="chart-container h-[500px]">
-    <ForecastChart />
-  </div>
-</div>
-```
-
-## Dependencies
-```json
-{
-  "dependencies": {
-    "d3": "^7.8.5",
-    "date-fns": "^3.6.0",
-    "@reduxjs/toolkit": "^2.2.3"
-  }
-}
-```
+-   **Rendering Engine:** The chart is rendered using `D3.js`. The main `useEffect` hook orchestrates the entire rendering pipeline, tearing down and rebuilding the chart on dependency changes.
+-   **Axis Generation:** The x-axis is a `d3.scaleUtc` with dynamically generated Saturday ticks to prevent cluttering. The y-axis can be either `d3.scaleLinear` or `d3.scaleSymlog`.
+-   **Interactivity:** A transparent `<rect>` overlay captures all mouse events (`mousemove`, `click`, `mousedown`, `mouseup`) to drive the interactive features like the tooltip and vertical indicator.

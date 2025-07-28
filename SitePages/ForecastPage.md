@@ -38,35 +38,6 @@ The component uses a [custom CSS Grid layout](ForecastPageCustomGrid) system wit
 
 ```
 
-## Data Management
-
-### Data Sources
-The component interfaces with several data sources:
-
-1. **Ground Truth Data**: Historical hospitalization data
-   - Source: `/data/ground-truth/target-hospital-admissions.csv`
-   - Format: Weekly hospitalization rates by state
-
-2. **Prediction Data**: Model forecasts from multiple teams
-   - Source: `/data/processed/{model_name}/predictions.csv`
-   - Models: *See [Data Pipeline](DataPipeline) for list of models
-
-3. **Location Data**: State/location information
-   - Source: `/data/locations.csv`
-   - Contains: State codes, full names, and population data
-
-4. **Nowcast Trends**: Current trend analysis
-   - Source: `/data/processed/{model_name}/nowcast_trends.csv`
-   - Format: Trend indicators (increase/decrease/stable) by location
-
-5. **Thresholds Data**: Risk level thresholds
-   - Source: `/data/thresholds.csv`
-   - Defines: Medium, High, and Very High risk thresholds data
-
-6. **Historical Ground Truth**: Historical surveillance data
-   - Source: `/data/ground-truth/historical-data/`
-   - Format: Surveillance data of hospitalization, snapshot at given date
-
 ### State Management
 
 The component utilizes Redux for state management with the following slices:

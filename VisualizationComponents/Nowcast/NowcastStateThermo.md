@@ -1,108 +1,56 @@
-# NowcastStateThermo Component
+# Component: NowcastStateThermo
 
-## Overview
-The NowcastStateThermo component combines a state map visualization with a thermometer-style risk level indicator. It provides a comprehensive view of current and forecasted COVID-19/Flu activity levels for selected states.
+## 1. Purpose
 
-## Key Features
-- Interactive state map visualization
-- Vertical thermometer risk level indicator
-- Color-coded risk levels
-- Dynamic tooltips with detailed information
-- Comparison between current and previous week
-- Legend for risk levels and time periods
+This component provides a visual summary of the hospitalization "Activity Level" for a selected location. It consists of three main parts:
 
+1.  **A small map:** Shows the selected state (or the entire US) colored by its forecasted activity level for the `userSelectedWeek`.
+2.  **A thermometer:** A vertical bar segmented into "Low", "Medium", and "High" risk levels, with lines indicating the activity level for the previous week (ground truth) and the current selected week (nowcast).
+3.  **An Activity Level information panel:** A panel divided into two cells, showing forecasted & previous (reference) activity level produced by model. The exact date of these two weeks are shown to user.
 
-## Components
-### Main Components
-1. `NowcastStateThermo`: Primary component
-2. `ThermoLegendBoxes`: Risk level legend
-3. `ThermoLegendArea`: Time period and risk level comparison
-4. `LegendItem`: Individual legend entry
+And a static part:
 
-### Color Scheme
-```typescript
-const riskColors = ['#363b43', '#7cd8c9', '#2bafe2', '#435fce'];
-const riskLevels = ['No Data', 'Low', 'Medium', 'High'];
-```
+- Three color box legend items, displaying activity level-color mapping for reference.
 
-## State Management
-Uses Redux state for:
-- `groundTruth.data`
-- `predictions.data`
-- `location.data`
-- `stateThresholds.data`
-- Various filter states
+---
 
-## Key Functions
+## 2. Dependant Filters (from Redux)
 
-### Map Visualization
-- `drawMap`: Renders state map with risk level coloring
-- `updateMapColor`: Updates map based on risk level changes
+This component is controlled by the `forecastSettings` slice:
 
-### Thermometer Visualization
-- `drawThermometer`: Creates thermometer visualization
-- `updateThermometer`: Updates based on new data
-- `calculateLinePosition`: Determines indicator positions
+- `userSelectedWeek`: `Date` - The "current" week for the nowcast.
+- `USStateNum`: `string` - The selected location.
+- `selectedStateName`: `string` - Used for rendering the single-state map.
+- `userSelectedRiskLevelModel`: `string` - The model used to get the nowcast prediction.
 
-### Data Processing
-- `getFormattedDateRanges`: Formats date ranges for display
-- `calculateRiskLevel`: Determines risk level based on thresholds
+---
 
-## Usage Example
-```jsx
-import NowcastStateThermo from './components/NowcastStateThermo';
+## 3. Data Requirements (The Contract)
 
-function RiskDisplay() {
-  return (
-    <div className="thermo-container">
-      <NowcastStateThermo />
-    </div>
-  );
-}
-```
+This component requires a combination of time-series data, thresholds, and location data to perform its calculations.
 
-## Interactive Features
-1. Tooltips showing detailed risk information
-2. Visual comparison between current and previous week
-3. Dynamic updates based on state selection
-4. Hover effects on risk level bands
+### Primary Data Sources:
 
-## Styling
-- Tailwind CSS for layout and responsive design
-- Custom color scheme for risk levels
-- Responsive SVG viewBox implementation
-- Custom tooltip styling
+- **`mainData.timeSeriesData`**: To get the ground truth (`weeklyRate`) for `userSelectedWeek - 1 week` and the nowcast prediction (`median` admissions for horizon 0) for the `userSelectedWeek`.
+- **`mainData.thresholds`**: To determine the boundaries for "Low", "Medium", and "High" activity levels for the selected state.
+- **`mainData.locations`**: To get the `population` for the selected state, which is needed to convert the predicted `median` admissions into a `weeklyRate` for comparison with the thresholds.
 
-## Data Requirements
-### State Thresholds Format
-```typescript
-interface StateThresholds {
-    location: string;
-    medium: number;
-    high: number;
-    veryHigh: number;
-}
-```
+### Client-Side Selector Logic (`selectNowcastActivityData`):
 
-### Prediction Data Format
-```typescript
-interface PredictionDataPoint {
-    referenceDate: Date;
-    targetEndDate: Date;
-    stateNum: string;
-    confidence500: number;
-    // ... other confidence levels
-}
-```
+A smart selector will perform all the necessary lookups and calculations.
 
-## Performance Considerations
-- Uses React useRef for D3 manipulations
-- Implements ResizeObserver for responsive updates
-- Optimizes tooltip rendering
-- Efficient data filtering and processing
+1.  **Inputs:** `selectTimeSeriesData`, `selectThresholds`, `selectLocations`, `selectForecastFilters`.
+2.  **Transform Logic:**
+    - Using the filters, it performs direct lookups to get the state's `thresholds` and `population`.
+    - It looks up the ground truth `weeklyRate` for the previous week from `timeSeriesData`.
+    - It looks up the `horizon: 0` prediction for the `userSelectedWeek` from `timeSeriesData`.
+    - It calculates the predicted `weeklyRate` = `(median_admissions / population) * 100000`.
+    - It compares both rates against the thresholds to determine the risk levels (e.g., "Low", "Medium").
+    - Returns a clean object: `{ previousWeekLevel: "Low", currentWeekLevel: "Medium", ... }`.
 
-## Known Limitations
-- Requires specific GeoJSON/TopoJSON data format
-- Limited to US states visualization
-- Single model display at a time
-- Fixed risk level thresholds
+---
+
+## 4. Implementation Details
+
+- The map rendering uses `D3.js` and `topojson-client` with a pre-fetched `states-10m.json` file.
+- The thermometer is rendered using D3, with a `d3.scaleLinear` to map the risk level boundaries to pixel positions on the SVG.

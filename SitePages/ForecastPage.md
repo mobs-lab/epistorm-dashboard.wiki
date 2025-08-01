@@ -46,38 +46,9 @@ The component utilizes Redux for state management with the following slices:
 - `stateThresholdsSlice`: Risk thresholds
 - `historicalGroundTruthSlice`: Historical data
 
-## Key Features
-
-### 1. Data Processing
-
-#### Date Management
-- Implements sophisticated date handling for flu seasons
-- Automatically fills gaps in surveillance data (date that not yet exist in surveillance, but referred in prediction data)
-- Handles UTC date comparisons
-
-#### Season Options Generation
-The component automatically generates season options based on available data:
-- Seasons run from August 1st to July 31st
-- Handles partial and ongoing seasons
-- Provides clear labeling for current and historical seasons
-
-### 2. Error Handling
-
-The component implements robust error handling:
-- Safe CSV fetching with fallback mechanisms
-- Graceful handling of missing data files
-- Loading state management for all data sources
-
-### 3. Performance Optimization
-
-Several optimizations are implemented:
-- Conditional rendering based on loading states
-- Efficient data processing using Map data structures
-- Optimized date calculations and comparisons
-
 ## Interfaces
 
-The component uses several TypeScript interfaces (see [[Forecast Interfaces]]) including:
+The component uses several TypeScript interfaces (see [Data Interfaces](CustomDataInterface)) including:
 - `DataPoint`: Ground truth data structure
 - `PredictionDataPoint`: Model prediction structure
 - `LocationData`: Geographic information

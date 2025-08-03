@@ -38,7 +38,6 @@ A nested object providing a direct lookup for the average score.
 -   **US Map TopoJSON:** Fetched from `/states-10m.json`.
 -   **Location Data:** Used to map `stateNum` to `stateName` for tooltips. Needs the full `locations` array.
 
----
 ## 4. Current Implementation Pain Points (For Refactoring)
 
 -   The `modelPerformanceData` `useMemo` hook currently performs the entire derivation described in section 3 on the client-side.

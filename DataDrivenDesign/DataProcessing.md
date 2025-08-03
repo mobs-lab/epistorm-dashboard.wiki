@@ -43,8 +43,10 @@ interface AppDataCore {
     defaultSeasonTimeValue: string;
   };
   mainData: {
+    // Locations and Thresholds are largely static, go see `CustomDataInterface.md` for the type definition.
     locations: LocationData[];
     thresholds: StateThresholds[];
+
     nowcastTrends: {
       // Keyed for fast lookup: [modelName][isoDate][stateNum]
       [modelName: string]: {

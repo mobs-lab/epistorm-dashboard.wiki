@@ -51,4 +51,16 @@ _5. Or, access the site, in production mode, after building the project:_
 
 `npm run build && npm run start`
 
+
+> [!IMPORTANT]
+> When developing locally, you can keep your submodules up-to-date to ensure you are working with the latest data.
+>
+> ```bash
+> # From the project root (epistorm-dashboard)
+> git checkout main && git pull
+> git submodule update
+> git submodule update --remote
+> git submodule foreach git pull origin main
+> ```
+
 **Then, please read [Project Structure](Project-Structure) for quick start**

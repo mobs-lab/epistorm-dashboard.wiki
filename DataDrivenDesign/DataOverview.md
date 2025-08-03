@@ -1,71 +1,26 @@
-
-
 ## About Data
 
-The four teams and their synoptic models' metadata are:
-- [MOBS-GLEAM_FLUH](https://github.com/cdcepi/FluSight-forecast-hub/blob/main/model-metadata/MOBS-GLEAM_FLUH.yml)
-- [CEPH-Rtrend_fluH](https://github.com/cdcepi/FluSight-forecast-hub/blob/main/model-metadata/CEPH-Rtrend_fluH.yaml)
-- [MIGHTE-Nsemble](https://github.com/cdcepi/FluSight-forecast-hub/blob/main/model-metadata/MIGHTE-Nsemble.yml)
-- [NU_UCSD-GLEAM_AI_FLUH](https://github.com/cdcepi/FluSight-forecast-hub/blob/main/model-metadata/NU_UCSD-GLEAM_AI_FLUH.yml)
-- [Flusight-ensemble](https://github.com/cdcepi/FluSight-forecast-hub/blob/main/model-metadata/FluSight-ensemble.yml)
+This project visualizes influenza hospitalization forecasts from a consortium of modeling teams. The data is sourced from two primary public repositories, which are integrated into this project as Git Submodules.
 
-Of all these models, we are retrieving raw prediction data from their respective source.
+### Data Sources
 
-### Source of Data:
+1.  **[CDC FluSight Forecast Hub](https://github.com/cdcepi/FluSight-forecast-hub/tree/main):** Provides raw forecast data from all models (`model-output`), as well as the official surveillance (ground truth) data (`target-data`).
+2.  **[Epistorm Evaluations](https://github.com/epistorm/epistorm-evaluations):** Provides pre-calculated evaluation scores (WIS, MAPE, Coverage) for the forecasts.
 
-[CDC FluSight-forecast-hub GitHub Repository](https://github.com/cdcepi/FluSight-forecast-hub/tree/main)
+The metadata for the primary models can be found here:
 
-Location and template names of models' prediction
-data: `FluSight-forecast-hub/model-output/${Model_Name}/${YYYY-MM-DD-Model_Name}.csv`
+- [MOBS-GLEAM_FLUH](...)
+- [CEPH-Rtrend_fluH](...)
+- [MIGHTE-Nsemble](...)
+- [NU_UCSD-GLEAM_AI_FLUH](...)
+- [Flusight-ensemble](...)
+- ...
 
-Location and name of surveillance data (ground truth
-data): `FluSight-forecast-hub/target-data/target-hospital-admissions.csv`
+### The Data Pipeline
 
-Location and name of auxiliary data: `FluSight-forecast-hub/auxiliary-data/locations.csv`
+The entire process of retrieving, cleaning, transforming, and preparing the data for visualization is automated. For a detailed, step-by-step explanation of the entire workflow, from data retrieval to final deployment, please see the **[Data Pipeline Architecture Documentation](DataPipeline.md)**.
 
-#### FluSight-forecast-hub
+The pipeline culminates in two key outputs:
 
-Using the power of [Git Submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules), the data source is recursively contained within this project to allow easier syncing of data and better integration with GitHub CI/CD.
-
-What's inside:
-
-```bash
-.
-├── auxiliary-data
-├── hub-config
-├── model-metadata
-├── model-output
-├── target-data
-├── LICENSE
-└── README.md
-```
-
-`model-output` contains the csv files of multiple prediction models' forecasts.
-
-`target-data` contains the csv files of ground truth values, or surveillance data.
-
-`auxiliary-data` is used for location data and other kinds of helpful non-essential data.
-
-> [!IMPORTANT]
-> When developing locally, follow this workflow below to make sure that submodule is up-to-date.  
-```bash
-cd epistorm-dashboard
-git checkout main && git pull # Make sure you are in the main branch
-git submodule update && git submodule update --remote # Update submodule tracking
-git submodule foreach git pull origin main # Pull latest changes for submodule
-
-# After some changes...
-git add .
-git commit -m "message"
-git push
-```
-
-## Data Fetching
-
-See []()
-
-## Data Preparation
-
-See [how a Python data processing module prepares, pre-processes](DataProcessing) the above data;
-
-And passes them on to [the frontend state management (Redux)](StateManagement).
+1.  **A master Python script** that handles all data transformation logic. See a summary of its responsibilities here: [Data Processing Script Overview](DataProcessing.md).
+2.  **Optimized JSON files** that are consumed by the frontend. The structure of this data serves as a contract for the application, defined here: [Custom Data Interfaces](CustomDataInterface.md).

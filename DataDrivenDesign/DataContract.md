@@ -1,32 +1,6 @@
-# Data Processing
+## Data Contract
 
-# Note: WIP doc containing migration plan rn, will change to actual name later
-
-# Data Processing Architecture
-
-## 1. Executive Summary
-
-This document outlines the architectural refactor for the application's data pipeline. The new architecture shifts all heavy computation to a build-time pre-processing step. A master Python script (`main_preprocess.py`) ingests all raw data sources and produces a set of highly optimized, structured JSON files, which are consumed by the frontend.
-
----
-
-## 2. The Master Pre-processing Script (`main_preprocess.py`)
-
-This Python script is the single source of truth for all data transformation.
-
-### Responsibilities:
-
-1.  **Ingest:** Reads all raw CSV files (locations, thresholds, ground truth, historical truth, all model predictions, all evaluation scores).
-2.  **Clean:** Handles missing values, converts data types (especially dates), and standardizes column names.
-3.  **"Fix" Ground Truth:** Identifies the full time-series range and inserts placeholder data points for any missing Saturdays in the surveillance data.
-4.  **Generate Metadata:** Creates a definitive list of all season options, including static seasons (e.g., "2023-2024") and dynamic, rolling periods (e.g., "Last 4 Weeks").
-5.  **Partition:** For each season, partitions the time-series data into `pre-forecast`, `full-forecast`, `forecast-tail`, and `post-forecast` periods based on the presence of prediction data, as defined in [AboutDateTime](AboutDateTime).
-6.  **Pre-aggregate:** Calculates all necessary statistics for the evaluation components (`sum` and `count` for averages, full `BoxplotStats` for quantiles).
-7.  **Output:** Writes two final, optimized JSON files: `app_data_core.json` and `app_data_evaluations.json` to the `/public/data/` directory.
-
----
-
-## 3. The Optimized JSON Data Structure
+## Optimized Final JSON format Data
 
 ### A. `app_data_core.json`
 
@@ -42,6 +16,7 @@ interface AppDataCore {
     // Default start date for the "Ongoing" season, for filter initialization
     defaultSeasonTimeValue: string;
   };
+
   mainData: {
     // Locations and Thresholds are largely static, go see `CustomDataInterface.md` for the type definition.
     locations: LocationData[];
@@ -55,40 +30,44 @@ interface AppDataCore {
         };
       };
     };
+
     historicalDataMap: {
       // Keyed by associatedDate, then stateNum
       [isoDate: string]: {
         [stateNum: string]: { admissions: number; weeklyRate: number };
       };
     };
+
     timeSeriesData: {
       [seasonId: string]: {
-        // Critical dates for this specific season
-        firstPredRefDate?: string; // ISO Date string
-        lastPredRefDate?: string; // ISO Date string
-        lastPredTargetDate?: string; // ISO Date string
+        // Redundantly store the important dates seen across all models, for some components to use
+        // Models may vary in actual prediction output, so storing important dates for each model separately, for Evaluations components (especially Single-Model Page)
+        [modelName: string]: {
+          // Critical dates for this specific season, for this specific model
+          firstPredRefDate?: string; // ISO Date string
+          lastPredRefDate?: string; // ISO Date string
+          lastPredTargetDate?: string; // ISO Date string
 
-        partitions: {
-          "pre-forecast": TimeSeriesPartition;
-          "full-forecast": TimeSeriesPartition;
-          "forecast-tail": TimeSeriesPartition;
-          "post-forecast": TimeSeriesPartition;
+          partitions: {
+            "pre-forecast": TimeSeriesPartition;
+            "full-forecast": TimeSeriesPartition;
+            "forecast-tail": TimeSeriesPartition;
+            "post-forecast": TimeSeriesPartition;
+          };
         };
       };
-    };
-  };
-}
+    }
+  }
 
 // A partition contains all data for a specific period within a season
 interface TimeSeriesPartition {
   // Keyed by State -> Reference Date -> Data
-  [stateNum: string]: {
-    [referenceDateISO: string]: {
+  [referenceDateISO: string]: {
+    [stateNum: string]: {
       groundTruth?: { admissions: number; weeklyRate: number };
       // Predictions keyed by targetEndDate (equivalent to horizon) for both Forecast Chart & Single-Model components to use efficiently
       predictions?: {
         [targetEndDateISO: string]: {
-          [modelName: string]: {
             horizon: number;
             median: number; // confidence500
             q25: number; // confidence250

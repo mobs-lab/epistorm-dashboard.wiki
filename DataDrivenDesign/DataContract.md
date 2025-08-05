@@ -49,7 +49,7 @@ interface AppDataCore {
           lastPredTargetDate?: string; // ISO Date string
 
           partitions: {
-            "pre-forecast": TimeSeriesPartition;
+            "pre-forecast": TimeSeriesPartition; //*See Below
             "full-forecast": TimeSeriesPartition;
             "forecast-tail": TimeSeriesPartition;
             "post-forecast": TimeSeriesPartition;
@@ -59,7 +59,7 @@ interface AppDataCore {
     }
   }
 
-// A partition contains all data for a specific period within a season
+// *A partition contains all data for a specific period within a season
 interface TimeSeriesPartition {
   // Keyed by State -> Reference Date -> Data
   [referenceDateISO: string]: {
@@ -96,7 +96,7 @@ interface AppDataEvaluations {
       [seasonId: string]: {
          [metric: string]: {
            [model: string]: {
-             [horizon: number]: BoxplotStats
+             [horizon: number]: BoxplotStats //*See Below
            }
          }
       }
@@ -126,5 +126,19 @@ interface AppDataEvaluations {
        }
     };
   };
+}
+
+// *BoxplotStats interface, containing pre-calculated stats for keyed horizon, while also carrying raw score data associated with that horizon extracted from raw data
+interface BoxplotStats {
+  "q05": number,
+  "q25": number,
+  "median": number,
+  "q75": number,
+  "q95": number,
+  "min": number,
+  "max": number,
+  "mean": number,
+  "count": number,    // Number of entries in the `scores` below, for ease of calculation when combining horizons
+  "scores": number[]  // This contains the raw score data entries matching horizon
 }
 ```

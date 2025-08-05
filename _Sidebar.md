@@ -5,9 +5,11 @@
 
 **Data Pipeline**
 
-- [Data Source & Retrieval](DataOverview)
-- [Python Data Processing](DataProcessing)
+- [Information About Upstream, the Data Source](DataOverview)
+  - [Raw Data Shapes Preview](RawCSVDataShapes)
+- [Data Processing Pipeline](DataPipeline)
   - [Date, Time and Partitioning of Surveillance & Prediction Data](AboutDateTime)
+  - [Data Contract for Processing](DataContract)
 - [Frontend Interfaces](CustomDataInterface)
 - [Frontend Data Management](StateManagement)
 

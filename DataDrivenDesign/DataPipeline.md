@@ -18,7 +18,7 @@ The pipeline begins with the `data_retrieval.sh` script, executed by the GitHub 
     - **Raw Evaluation Scores:** `WIS_ratio.csv`, `MAPE.csv`, and `coverage.csv` are copied to `/public/data/evaluations-score/`.
 4.  **Set Environment Flags:** The script sets environment variables (`NEW_PREDICTION_DATA_COPIED`, etc.) within the GitHub Actions runner to signal which types of data have been updated.
 
-## II. Data Pre-processing (The Master Script)
+## II. Data Pre-processing
 
 If the `data_retrieval.sh` script detects any new or changed data, the GitHub Actions workflow proceeds to execute the master Python script: `scripts/data_processing.py`.
 

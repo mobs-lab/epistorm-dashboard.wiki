@@ -261,31 +261,44 @@ interface DetailedCoverageCollection {
 
 ## Season Overview Interfaces
 
-### EvaluationsSeasonOverviewSeasonOption
+### ~~EvaluationsSeasonOverviewSeasonOption~~
 
-Season options used by Season Overview Page.
+~~Season options used by Season Overview Page.~~
+```typescript
+// interface EvaluationsSeasonOverviewSeasonOption {
+//   displayString: string;
+//   startDate: Date;
+//   endDate: Date;
+// }
+```
+
+~~### AggregationPeriod~~
+
+~~Aggregated format for Evals-Season-Overview-SettingsPanel to use.~~
 
 ```typescript
-interface EvaluationsSeasonOverviewSeasonOption {
-  displayString: string;
+// interface AggregationPeriod {
+//   id: string;
+//   label: string;
+//   startDate: Date;
+//   endDate: Date;
+//   isDynamic?: boolean; // Optional flag for dynamic periods
+// }
+```
+
+**Updated**: Unified interface for dynamic Time Period options, logic & display.
+```
+interface DynamicSeasonOption {
+  index: number,
+  label: string,
+  displayString: string,
+  isDynamic: boolean,
+  subDisplayValue: string,  // Display subtext next to the time period option
   startDate: Date;
   endDate: Date;
 }
 ```
 
-### AggregationPeriod
-
-Aggregated format for Evals-Season-Overview-SettingsPanel to use.
-
-```typescript
-interface AggregationPeriod {
-  id: string;
-  label: string;
-  startDate: Date;
-  endDate: Date;
-  isDynamic?: boolean; // Optional flag for dynamic periods
-}
-```
 
 ## Utility Functions
 

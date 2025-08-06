@@ -11,17 +11,16 @@ This file is fetched on the initial visit and contains everything needed for the
 interface AppDataCore {
   metadata: {
     // All season options, static and dynamic
-    seasons: SeasonOption[];
+    seasons: {
+      fullRangeSeasons: SeasonOption[];
+      dynamicTimePeriod: DynamicSeasonOption[]; // For Season Overview page ONLY
+    }
     modelNames: string[];
     // Default start date for the "Ongoing" season, for filter initialization
     defaultSeasonTimeValue: string;
   };
 
   mainData: {
-    // Locations and Thresholds are largely static, go see `CustomDataInterface.md` for the type definition.
-    locations: LocationData[];
-    thresholds: StateThresholds[];
-
     nowcastTrends: {
       // Keyed for fast lookup: [modelName][isoDate][stateNum]
       [modelName: string]: {
@@ -57,7 +56,14 @@ interface AppDataCore {
         };
       };
     }
+  };
+
+  auxiliary-data:{
+    // Locations and Thresholds are largely static, go see `CustomDataInterface.md` for the type definition.
+      locations: LocationData[];
+      thresholds: StateThresholds[];
   }
+}; /* End of interface AppDataCore */
 
 // *A partition contains all data for a specific period within a season
 interface TimeSeriesPartition {
@@ -79,7 +85,8 @@ interface TimeSeriesPartition {
       };
     };
   };
-}
+
+
 ```
 
 ### B. `app_data_evaluations.json`
@@ -126,19 +133,19 @@ interface AppDataEvaluations {
        }
     };
   };
-}
 
 // *BoxplotStats interface, containing pre-calculated stats for keyed horizon, while also carrying raw score data associated with that horizon extracted from raw data
-interface BoxplotStats {
-  "q05": number,
-  "q25": number,
-  "median": number,
-  "q75": number,
-  "q95": number,
-  "min": number,
-  "max": number,
-  "mean": number,
-  "count": number,    // Number of entries in the `scores` below, for ease of calculation when combining horizons
-  "scores": number[]  // This contains the raw score data entries matching horizon
+  interface BoxplotStats {
+    "q05": number,
+    "q25": number,
+    "median": number,
+    "q75": number,
+    "q95": number,
+    "min": number,
+    "max": number,
+    "mean": number,
+    "count": number,    // Number of entries in the `scores` below, for ease of calculation when combining horizons
+    "scores": number[]  // This contains the raw score data entries matching horizon
+  }
 }
 ```

@@ -50,10 +50,9 @@ Then:
 
 - In Evaluations Single-Model Page's [SingleModelHorizonPlot](SingleModelHorizonPlot), since the rendered dates are actually using `targetEndDate`, a new smart selector uses `full-forecast` and `forecas-tail` dynamically by incorporating `horizon` selected by users.
 
-- In Evaluations Single-Model Page's [SingleModelScoreLineChart](SingleModelScoreLineChart)
+- In Evaluations Single-Model Page's [SingleModelScoreLineChart](SingleModelScoreLineChart), same as above.
 
-Note: In the case of the ongoing season, the computation may overlap with `latestDate`
-
+**IMPORTANT**: Every season's `full-forecast` plus `forecast-tail` are portions called "valid Evaluations period", and these ranges are what is used by Single-Model page's line chart component, and in season overview page. The dynamic ones are also sub-sets of these ranges, but they must be stored redundantly in main data JSON & evaluation data JSON.
 > **_Date Metadata Task 2:_**  
 > Data Processing module parses through the entirety of combined dataset, this time cutting them into seasons using the convention. Within each season, iterate through the data to find these important dates, and store them according to grouping.
 
@@ -68,7 +67,7 @@ These are used by [Forecast Page](ForecastPage) and [EvaluationsPage](Evaluation
 
 And Dynamic Seasons, that requires knowing `latestDate` first (which it should)
 
-- Last 8 Weeks
+- Last 8 Weeks 
 - Last 4 Weeks
 - Last 2 Weeks
 

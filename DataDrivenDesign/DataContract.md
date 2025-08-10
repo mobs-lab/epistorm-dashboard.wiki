@@ -96,10 +96,13 @@ interface TimeSeriesPartition {
 interface AppDataEvaluations {
   // Raw scores are no longer needed on the client, but could be added here if a new feature requires it.
 
+  // NOTE: `seasonID` should contain options for both static and dynamic time periods.
+
   // Pre-aggregated stats for Season Overview charts
   precalculated: {
     // For box plots: seasonId -> metric -> model -> horizon -> BoxplotStats
     iqr: {
+      // `seasonID` should include both static and dynamic seasons
       [seasonId: string]: {
          [metric: string]: {
            [model: string]: {

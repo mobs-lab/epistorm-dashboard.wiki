@@ -135,7 +135,25 @@ interface AppDataEvaluations {
          }
        }
     };
-  };
+  }; // End of Pre-calculated score collection
+
+  // Raw Evaluation Score for MAPE and WIS/Ratio keyed by targetEndDate
+  rawScores: {
+    // Keyed by seasonId -> metric -> model -> stateNum -> horizon -> array of scores
+    [seasonId: string]: {
+      [metric: string]: {  // "WIS_ratio" | "MAPE"
+        [model: string]: {
+          [stateNum: string]: {
+            [horizon: number]: Array<{
+              referenceDate: string; // ISO date string
+              targetEndDate: string; // ISO date string
+              score: number;
+            }>
+          }
+        }
+      }
+    }
+  }; // End of Raw Evaluation Score keyed by TargetEndDate
 
 // *BoxplotStats interface, containing pre-calculated stats for keyed horizon, while also carrying raw score data associated with that horizon extracted from raw data
   interface BoxplotStats {

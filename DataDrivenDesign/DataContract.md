@@ -106,7 +106,8 @@ interface AppDataEvaluations {
       [seasonId: string]: {
          [metric: string]: {
            [model: string]: {
-             [horizon: number]: BoxplotStats //*See Below
+            // all possible horizon options are pre-calculated now, since calculation using stateAggregated data is fast
+             [horizonKey: number]: BoxplotStats //*See Below
            }
          }
       }
@@ -144,29 +145,31 @@ interface AppDataEvaluations {
       [metric: string]: {  // "WIS_ratio" | "MAPE"
         [model: string]: {
           [stateNum: string]: {
-            [horizon: number]: Array<{
+            [horizon: number]: {
               referenceDate: string; // ISO date string
               targetEndDate: string; // ISO date string
               score: number;
-            }>
+            }
           }
         }
       }
     }
   }; // End of Raw Evaluation Score keyed by TargetEndDate
 
-// *BoxplotStats interface, containing pre-calculated stats for keyed horizon, while also carrying raw score data associated with that horizon extracted from raw data
-  interface BoxplotStats {
-    "q05": number,
-    "q25": number,
-    "median": number,
-    "q75": number,
-    "q95": number,
-    "min": number,
-    "max": number,
-    "mean": number,
-    "count": number,    // Number of entries in the `scores` below, for ease of calculation when combining horizons
-    "scores": number[]  // This contains the raw score data entries matching horizon
+// *BoxplotStats interface, containing pre-calculated stats for keyed horizon
+// One BoxPlotStats carry final to-be-rendered values averaged from pre-averaged state values.
+interface BoxplotStats {
+  q05: number;
+  q25: number;
+  median: number;
+  q75: number;
+  q95: number;
+  min: number;
+  max: number;
+  mean: number;
+  // Following two are carried along to validate the calculation of those above
+  count: number; // Should normally be 52
+  stateAverages: number[]; // List of all state-level averages used for IQR calculation, one for each state, calcualated using stateMap-aggregates
   }
 }
 ```

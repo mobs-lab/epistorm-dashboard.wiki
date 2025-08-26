@@ -29,7 +29,7 @@ interface AppDataCore {
         };
       };
     };
-
+    
     historicalDataMap: {
       // Keyed by associatedDate, then stateNum
       [isoDate: string]: {
@@ -39,10 +39,14 @@ interface AppDataCore {
 
     timeSeriesData: {
       [seasonId: string]: {
+        /* full-prediction period dates boundary, using max/min across all models. */
+        firstPredRefDate: string; // ISO Date string
+        lastPredRefDate: string;
+        lastPredTargetDate: string;
         // Redundantly store the important dates seen across all models, for some components to use
         // Models may vary in actual prediction output, so storing important dates for each model separately, for Evaluations components (especially Single-Model Page)
         [modelName: string]: {
-          // Critical dates for this specific season, for this specific model
+          // Redundantly stored important dates for this specific model, may be different from the across-models dates
           firstPredRefDate?: string; // ISO Date string
           lastPredRefDate?: string; // ISO Date string
           lastPredTargetDate?: string; // ISO Date string

@@ -58,7 +58,7 @@ If the `data_retrieval.sh` script detects any new or changed data, the GitHub Ac
 5.  **Aggregation & Structuring:**
 
     - **Time-Series Data:** Structures the partitioned ground truth and prediction data into a deeply nested object keyed by `seasonId -> stateNum -> referenceDateISO` for instantaneous frontend lookups.
-    - **Evaluation Data:** Use the important dates gathered in previous steps, construct identical + dynamic evaluation season options; Calculates all necessary pre-aggregated statistics for the Season Overview page components using this organization, for frontend quick-selection; Pre-process WIS and MAPE data to become IQR box plot data for all single-horizon scenarios and also carry raw data for frontend on-the-fly calculation, and become location-based organized for the state map component; Also processing coverage data to be long and wide for displaying on map and pi chart.
+    - **Evaluation Data:** Use the important dates gathered in previous steps, construct identical + dynamic evaluation season options; Calculates all necessary pre-aggregated statistics for the Season Overview page components using this organization, for frontend quick-selection; Pre-process WIS and MAPE data to become by-state aggregated format, and further into IQR box plot data for all horizon combinations and also carry raw data for frontend on-the-fly calculation; Also processing coverage data to two different shapes, each respectively suitable for displaying on map and pi chart.
 
 6.  **Output Generation:**
     - Writes to `/public/data/app_data_core.json`:
@@ -67,6 +67,7 @@ If the `data_retrieval.sh` script detects any new or changed data, the GitHub Ac
         - Nowcast Trends Data
         - Location Data and Thresholds Data in a auxiliary data block
     - Writes all pre-aggregated evaluation statistics to `/public/data/app_data_evaluations.json`.
+    - (TODO) Write all Historical Ground Truth Data to `/public/data/app_data_historical_surveillance.json`
 
 ## III. Deployment (Automated by GitHub Actions)
 

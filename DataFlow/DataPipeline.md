@@ -20,28 +20,21 @@ The pipeline begins with the `data_retrieval.sh` script, executed by the GitHub 
 
 ## II. Data Pre-processing
 
-If the `data_retrieval.sh` script detects any new or changed data, the GitHub Actions workflow proceeds to execute the master Python script: `scripts/data_processing.py`.
+The GitHub Actions workflow sets up Python environment,  
+And execute the Python script: `scripts/data_processing.py`.
 
-**This script combines functionalities from previous scripts (`transform_data.py`, `clean_surveillance_data.py`, `transform_predictions_archive.py`).**
+> This script combines functionalities from previous scripts (`transform_data.py`, `clean_surveillance_data.py`, `transform_predictions_archive.py`).
 
 **Responsibilities:**
 
 **_NOTE:_** Shapes of each raw data, in CSV form, can be seen in [documentation about raw data shapes](RawCSVDataShapes).  
 **_NOTE:_** Optimized JSON format Data, [the Data Contract, can be seen here](DataContract). The Following steps 1 to 6 are implemented according to that final JSON design.
 
-1.  **Ingestion:** Reads all necessary raw data from the staging locations populated in the previous step, including:
-
-    - `/public/data/unprocessed/{model_name}/*.csv` (Raw Predictions)
-    - `/public/data/archive/{some_model_name}/*.csv` (Raw Archived Predictions)
-    - `/public/data/ground-truth/compare/target-hospital-admissions.csv` (Raw Surveillance)
-    - `/public/data/evaluations-score/*.csv` (Raw Evaluation Scores)
-    - `/public/data/locations.csv` (Static geographical data)
-    - `/public/data/thresholds.csv` (Static threshold data)
-    - (TODO later) `/public/data/ground-truth/historical-data/target-hospital-admissions-{MATCHING_DATE}.csv` (Raw Historical Surveillance Data, each file containing historical snapshot of surveillance data as if from that date)
+1.  **Ingestion:** Reads all necessary raw data from the staging locations populated in the previous step.
 
 2.  **Cleaning & Standardization:**
 
-    - **Surveillance:** Removes rows with 'NA' values, implementing the logic from the old `clean_surveillance_data.py`.
+    - **Surveillance:** Removes rows with 'NA' values, implementing the logic from the old `clean_surveillance_data.py`. This is also done for Historical ground truth data, in the separate function inside `process_auxiliary_data.py`.
     - **Predictions:** Handles archive and new predictions separately; Standardizes column names (`forecast_date` -> `reference_date`), filters for the correct target (`wk_inc_flu_hosp`) to produce `nowcast_trends` data, and pivots the re-combined new & archive data from long format (one row per quantile) to wide format (one row per forecast with quantile columns). This consolidates logic from the old `transform_data.py` and `transform_prediction_archive.py`.
 
 3.  **Processing Combined Dataset & Gap-Filling:**
@@ -62,10 +55,10 @@ If the `data_retrieval.sh` script detects any new or changed data, the GitHub Ac
 
 6.  **Output Generation:**
     - Writes to `/public/data/app_data_core.json`:
-        - Metadata (forecast seasons, model names, newest-date-available-for-viewing,etc. )
-        - Time-Series Data (containing surveillance and prediction, organized and partitioned for efficiency)
-        - Nowcast Trends Data
-        - Location Data and Thresholds Data in a auxiliary data block
+      - Metadata (forecast seasons, model names, newest-date-available-for-viewing,etc. )
+      - Time-Series Data (containing surveillance and prediction, organized and partitioned for efficiency)
+      - Nowcast Trends Data
+      - Location Data and Thresholds Data in a auxiliary data block
     - Writes all pre-aggregated evaluation statistics to `/public/data/app_data_evaluations.json`.
     - (TODO) Write all Historical Ground Truth Data to `/public/data/app_data_historical_surveillance.json`
 

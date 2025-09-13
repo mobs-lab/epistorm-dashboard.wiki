@@ -61,23 +61,23 @@ flowchart TD
     style FetchHist fill:#ff9999
 ```
 
-## (TODO: update the strategy to not use SSR) Optimized Loading Strategy Flowchart
+## Optimized Loading Strategy Flowchart
 
 ```mermaid
 flowchart TD
     Start([User Navigates to Site]) --> RouteCheck{Initial Route?}
-    
+
     RouteCheck -->|/forecasts| ForecastFlow[Forecast Page Flow]
     RouteCheck -->|/evaluations| EvalFlow[Evaluations Page Flow]
-    
+
     %% Forecast Page Flow
     ForecastFlow --> FAux[Load Auxiliary Data<br/>~16KB]
-    FAux --> FCritical[Load Current Season Critical Data<br/>- groundTruthData.json ~160KB<br/>- defaultDatePredictionsData.json ~200KB<br/>- nowcastTrendsData.json ~612KB]
+    FAux --> FCritical[Load Current Season Critical Data<br/>- groundTruthData.json ~160KB<br/>- predictionsData.json ~200KB<br/>- nowcastTrendsData.json ~612KB]
     FCritical --> FInteractive[Page Interactive!<br/>~800KB total]
-    FInteractive --> FBackground[Background Load:<br/>- Full predictionsData.json ~3.5MB<br/>- Previous seasons on demand]
+    FInteractive --> FBackground[Background Load:<br/>- Other seasons' predictionsData.json ~3.5MB<br/>- Previous seasons on demand]
     FBackground --> FLazy[User Actions:<br/>- Toggle Historical → Load historical data<br/>- Change date → Use cached or load on demand<br/>- Navigate to Evaluations → Check cache]
-    
-    %% Evaluations Page Flow  
+
+    %% Evaluations Page Flow
     EvalFlow --> EAux{Auxiliary<br/>Cached?}
     EAux -->|No| ELoadAux[Load Auxiliary Data ~16KB]
     EAux -->|Yes| ESeasonOverview[Load Season Overview Data<br/>dynamic-time-periods/last-2-weeks.json ~500KB]
@@ -88,17 +88,17 @@ flowchart TD
     ETabSwitch -->|Yes| ELoadRaw[Load Raw Scores<br/>evaluationsRawScoreData.json ~Large]
     ETabSwitch -->|No| EStay[Stay on Season Overview]
     ELoadRaw --> ESingleModel[Single Model Tab Interactive]
-    
+
     %% Shared Intelligence
     FLazy -.->|Navigate to /evaluations| SharedCache{Check What's<br/>Already Loaded}
     SharedCache -->|Auxiliary cached| ESeasonOverview
     SharedCache -->|Nothing cached| ELoadAux
-    
+
     EStay -.->|Navigate to /forecasts| SharedCache2{Check What's<br/>Already Loaded}
     SharedCache2 -->|Auxiliary + current season cached| FInteractive
     SharedCache2 -->|Only auxiliary cached| FCritical
     SharedCache2 -->|Nothing cached| FAux
-    
+
     style FInteractive fill:#90EE90
     style EInteractive fill:#90EE90
     style ESingleModel fill:#90EE90
@@ -114,13 +114,12 @@ flowchart TD
 
 - `auxiliary/*.json` - All auxiliary data
 - `current_season-*/groundTruthData.json` - Current season surveillance
-- `current_season-*/defaultDatePredictionsData.json` - Current season predictions associated with the default selected Date (latest Date with valid Predictions)
+- `current_season-*/predictionsData.json` - Current season predictions data
 - `current_season-*/nowcastTrendsData.json` - Current season nowcast
   > 2024-2025 season data are together ~800KB, organized into above structure
 
 **Deferred Loads**:
 
-- `current_season-*/predictionsData.json` - Current season predictions
 - Previous seasons - Loaded when user selects different season
 - Historical ground truth - Loaded when user toggles historical mode
 

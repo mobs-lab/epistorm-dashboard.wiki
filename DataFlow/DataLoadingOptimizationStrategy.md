@@ -15,7 +15,6 @@ public/
     ├── current_season-2024-2025/ (Different name prefix for frontend to easily distinguish)
     │   ├── groundTruthData.json
     │   ├── predictionsData.json (all predictions data)
-    │   ├── defaultDatePredictionsData.json (Redundantly stores pred data for that to-be-selected date ONLY)
     │   ├── nowcastTrendsData.json (nowcastTrendsData itself will be re-engineered to be season-keyed)
     │   └── evaluationsPrecalculatedData.json (contains `iqr`, `stateMap_aggregates`, and `detailedCoverage_aggregates`)
     │   └── evaluationsRawScoreData.json (contains corresponding season's evaluations `rawScores`)
@@ -27,7 +26,7 @@ public/
         └── historical-ground-truth-data.json (contains all in one collection, lazy-loaded together when toggle is on)
 ```
 
-## Current Page Rendering Order Flowchart
+## Original Page Rendering Order Flowchart
 
 ```mermaid.js
 flowchart TD
@@ -116,7 +115,6 @@ flowchart TD
 - `current_season-*/groundTruthData.json` - Current season surveillance
 - `current_season-*/predictionsData.json` - Current season predictions data
 - `current_season-*/nowcastTrendsData.json` - Current season nowcast
-  > 2024-2025 season data are together ~800KB, organized into above structure
 
 **Deferred Loads**:
 

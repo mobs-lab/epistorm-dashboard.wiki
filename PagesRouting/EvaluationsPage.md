@@ -83,9 +83,3 @@ export default function EvaluationsLayout({ children }) {
   );
 }
 ```
-
-## Development Notes
-
-- The components are rendered client-side (`"use client"`).
-- The layout is defined by `/src/css/evaluations/evaluations-page-grid.css`.
-- After the refactor, most of the heavy data processing is offloaded to a build-time Python script, with the frontend components relying on performant `reselect` selectors for data retrieval.
